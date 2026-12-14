@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mäso a syry – Ceny Slovensko API</title>
+<style>
+:root{
+  --bg:#f5f6f8; --panel:#ffffff; --line:#e3e6eb; --text:#171a20; --muted:#667085;
+  --accent:#b3261e; --accent-ink:#ffffff; --soft:#fbeeed; --promo:#9a5b00; --promobg:#fff1d6; --ok:#14804a; --okbg:#e3f5eb; --errbg:#fde8e6;
+  --k:#7c3aed; --s:#0b7a43; --n:#b45309; --b:#1f5fd1; --z:#8a94a6; --code:#f2f4f7;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0f1216; --panel:#171b21; --line:#2a303a; --text:#e8ebf0; --muted:#98a2b3;
+  --accent:#ff8a80; --accent-ink:#2a0b08; --soft:#3a1d1a; --promo:#ffc766; --promobg:#3d2e10; --ok:#5fd39a; --okbg:#143524; --errbg:#40201c;
+  --k:#c79bff; --s:#7fd6a3; --n:#f0b060; --b:#7fb0ff; --z:#7c8698; --code:#11151a;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,select{font:inherit;color:inherit}
+.top{background:var(--panel);border-bottom:1px solid var(--line);padding:16px 20px 12px}
+h1{margin:0;font-size:20px}
+.sub{color:var(--muted);font-size:13px;margin-top:2px}
+.filters{display:grid;gap:8px;margin-top:14px}
+.frow{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.flabel{width:62px;flex:none;color:var(--muted);font-size:12px}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:4px 11px;cursor:pointer;font-size:13px;white-space:nowrap}
+.chip:hover{border-color:var(--muted)}
+.chip small{color:var(--muted);margin-left:5px;font-variant-numeric:tabular-nums}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.chip.on small{color:inherit;opacity:.8}
+.inp{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);outline:none}
+.inp:focus{border-color:var(--accent)}
+.wrap{display:grid;grid-template-columns:minmax(300px,5fr) minmax(0,7fr);gap:16px;padding:16px 20px;align-items:start}
+.listhead{display:flex;justify-content:space-between;align-items:center;margin:0 2px 8px;color:var(--muted);font-size:12.5px}
+.list{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.item{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:9px 12px;cursor:pointer}
+.item:last-child{border-bottom:0}
+.item:hover{background:var(--bg)}
+.item.on{background:var(--soft);box-shadow:inset 3px 0 0 var(--accent)}
+.thumb{width:44px;height:44px;border-radius:7px;background:#fff center/contain no-repeat;border:1px solid var(--line);display:grid;place-items:center;color:var(--z);font-size:10px;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:contain;background:#fff}
+.nm{font-weight:550;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mt{color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pr{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pr b{display:block;font-size:14.5px}
+.pr span{color:var(--muted);font-size:12px}
+.badge{display:inline-block;font-size:11px;font-weight:600;padding:1px 6px;border-radius:5px;background:var(--promobg);color:var(--promo);margin-left:6px;vertical-align:1px}
+.detail{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;min-width:0}
+.back{display:none;margin-bottom:10px}
+.dh{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center}
+.dh .thumb{width:84px;height:84px;border-radius:10px;font-size:11px}
+.dh h2{margin:0 0 2px;font-size:17px;line-height:1.25}
+.big{font-size:22px;font-weight:650;font-variant-numeric:tabular-nums;margin-top:6px}
+.big small{font-size:13px;font-weight:400;color:var(--muted);margin-left:8px}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px 16px;margin:16px 0 4px;padding:12px;background:var(--bg);border-radius:8px}
+.facts dt{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.facts dd{margin:1px 0 0;overflow-wrap:anywhere}
+.facts dd.mono{font:12.5px var(--mono)}
+a{color:var(--accent)}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:16px 0 14px}
+.tab{border:0;background:none;padding:8px 12px;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab.on{color:var(--text);font-weight:600;border-bottom-color:var(--accent)}
+.note{color:var(--muted);font-size:12.5px}
+.rowbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.sp{flex:1}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-weight:500;color:var(--muted);font-size:12px;padding:6px 8px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel)}
+td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl{max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:8px}
+.old{color:var(--muted);text-decoration:line-through;margin-right:6px}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:7px;padding:4px 10px;cursor:pointer;font-size:12.5px;white-space:nowrap}
+.btn:hover{border-color:var(--muted)}
+.btn.on{background:var(--soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.call{font:12px var(--mono);background:var(--code);border-radius:7px;padding:8px 10px;overflow-x:auto;white-space:nowrap;margin-bottom:8px}
+.call b{color:var(--ok)}
+.pill{font:600 11.5px var(--mono);padding:2px 7px;border-radius:999px;background:var(--okbg);color:var(--ok)}
+.pill.bad{background:var(--errbg);color:var(--accent)}
+.out{font:12.5px/1.55 var(--mono);overflow:auto;max-height:52vh;background:var(--code);border-radius:8px;padding:10px 12px}
+.kids{margin-left:7px;padding-left:14px;border-left:1px solid var(--line)}
+.row,.head{white-space:nowrap}
+.head{cursor:pointer}
+.tw{display:inline-block;width:14px;color:var(--muted);user-select:none}
+.leaf{padding-left:14px}
+.k{color:var(--k)} .s{color:var(--s)} .n{color:var(--n)} .b{color:var(--b)} .z{color:var(--z)} .meta{color:var(--muted)}
+.more{margin:4px 0 4px 14px}
+.chart svg{display:block;width:100%;height:auto}
+.chart .ax{stroke:var(--line)} .chart text{fill:var(--muted);font-size:11px}
+.chart .mx{stroke:var(--z);stroke-dasharray:4 3;fill:none;stroke-width:1.5}
+.chart .mn{stroke:var(--accent);fill:none;stroke-width:2}
+.chart .cur{stroke:var(--muted)}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-top:4px}
+.legend i{display:inline-block;width:18px;border-top:2px solid var(--accent);vertical-align:middle;margin-right:5px}
+.legend i.d{border-top:2px dashed var(--z)}
+.stats{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px}
+.stats div{font-size:12px;color:var(--muted)}
+.stats b{display:block;font-size:15px;color:var(--text);font-variant-numeric:tabular-nums}
+.empty{color:var(--muted);padding:30px 0;text-align:center}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:7px 14px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .15s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+@media (max-width:760px){
+  .top{padding:14px 16px 10px} .wrap{grid-template-columns:1fr;padding:12px 16px}
+  .detail{display:none;position:fixed;inset:0;max-height:none;border:0;border-radius:0;z-index:5}
+  body.sel .detail{display:block} .back{display:inline-block}
+  .flabel{width:100%}
+}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>Mäso, mäsové výrobky a syry</h1>
+  <div class="sub" id="sub">Načítavam z api.cenyslovensko.sk…</div>
+  <div class="filters">
+    <div class="frow"><span class="flabel">Skupina</span><span class="frow" id="f-group"></span></div>
+    <div class="frow"><span class="flabel">Druh</span><span class="frow" id="f-type"></span></div>
+    <div class="frow"><span class="flabel">Reťazec</span><span class="frow" id="f-vendor"></span></div>
+    <div class="frow"><span class="flabel">Zoznam</span>
+      <input class="inp" id="q" placeholder="Hľadať v názve…" style="width:210px">
+      <select class="inp" id="sort">
+        <option value="unit">Cena za kg – od najlacnejšieho</option>
+        <option value="unitd">Cena za kg – od najdrahšieho</option>
+        <option value="price">Cena balenia</option>
+        <option value="name">Názov</option>
+      </select>
+      <button class="chip" id="promo">Len v akcii</button>
+    </div>
+  </div>
+</div>
+<div class="wrap">
+  <section>
+    <div class="listhead"><span id="count"></span></div>
+    <div class="list" id="list"><div class="empty">Načítavam…</div></div>
+  </section>
+  <section class="detail" id="detail"></section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const API='https://api.cenyslovensko.sk', IMG='https://img.cenyslovensko.sk/';
+const GROUPS=[[29,'Mäsové výrobky'],[7,'Bravčové mäso'],[8,'Hovädzie mäso'],[9,'Kuracie mäso'],[4,'Syry']];
+const listPath=(g,page)=>'/api/product-prices/current-day?subcategoryId='+g+'&groupByVendor=true&page='+page+'&size=150';
+const TYPES={ci:'Šunka bravčová', cg:'Šunka kuracia', ch:'Šunka morčacia', ce:'Nitran', cf:'Malokarpatská'};   // ostatné názvy sa doplnia z číselníka API
+const VENDORS={'31321828':['Tesco','tesco'],'31347037':['Billa','billa'],'35793783':['Lidl','lidl'],'35790164':['Kaufland','kaufland'],'50020188':['Terno','terno'],'36183181':['Fresh Plus','labas']};
+const $=id=>document.getElementById(id);
+function h(tag,props,...kids){
+  const e=document.createElement(tag);
+  for(const k in props||{}){ const v=props[k]; if(v==null||v===false) continue; if(k==='class') e.className=v; else if(k.startsWith('on')) e[k]=v; else e.setAttribute(k,v===true?'':v); }
+  for(const c of kids.flat(3)) if(c!=null&&c!==false) e.append(c);
+  return e;
+}
+const eur=x=>x==null?'–':x.toLocaleString('sk-SK',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const range=(a,b)=>a===b?eur(a):eur(a).replace(' €','')+' – '+eur(b);
+const dsk=s=>{ if(!s) return ''; const [y,m,d]=s.slice(0,10).split('-'); return +d+'. '+ +m+'. '+y; };
+const vname=id=>(VENDORS[id]||[id])[0];
+function sizeLabel(d){ const s=d.packageSize,u=d.unit; if(s==null) return ''; if(u==='kg'&&s<1) return Math.round(s*1000)+' g'; if(u==='l'&&s<1) return Math.round(s*1000)+' ml'; return String(s).replace('.',',')+' '+u; }
+function imgUrl(row){ const pic=row.p.productDetails.picture; if(!pic) return null; if(pic.startsWith('http')) return pic; const f=(VENDORS[row.p.companyId]||[])[1]; return f?IMG+f+'/'+pic:null; }
+function thumb(row){ const t=h('div',{class:'thumb'}), u=imgUrl(row), none=()=>{ t.textContent='bez foto'; }; if(u){ const i=h('img',{src:u,alt:'',loading:'lazy'}); i.onerror=none; t.append(i); } else none(); return t; }
+function toast(t){ const x=$('toast'); x.textContent=t; x.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(()=>x.classList.remove('on'),1400); }
+async function copy(t,msg){ try{ await navigator.clipboard.writeText(t); toast(msg); }catch(e){ toast('Kopírovanie zlyhalo'); } }
+async function api(path){
+  const t0=performance.now();
+  try{ const r=await fetch(path), text=await r.text(); let json; try{ json=JSON.parse(text); }catch(e){}
+    return {path,status:r.status,ok:r.ok,ms:Math.round(performance.now()-t0),size:text.length,json,text}; }
+  catch(e){ return {path,status:'chyba',ok:false,ms:0,size:0,text:'Požiadavka zlyhala: '+e.message+' – beží python3 server.py?'}; }
+}
+
+const S={rows:[],lists:{},group:29,type:'',vendor:'',q:'',sort:'unit',promo:false,sel:null,tab:'branches',src:'item',months:12,bq:''};
+const cache=new Map();   // key -> {detail, byv, branches, evo:{months:res}}
+
+/* ---------- zoznam ---------- */
+function visible(){
+  const q=S.q.trim().toLowerCase();
+  const r=S.rows.filter(x=>x.group===S.group&&(!S.type||x.type===S.type)&&(!S.vendor||x.vendor===S.vendor)&&(!S.promo||x.promo)&&(!q||x.name.toLowerCase().includes(q)));
+  const by={unit:(a,b)=>a.unit-b.unit, unitd:(a,b)=>b.unit-a.unit, price:(a,b)=>a.min-b.min, name:(a,b)=>a.name.localeCompare(b.name,'sk')}[S.sort];
+  return r.sort(by);
+}
+function chips(box,all,map,cur,set){
+  box.textContent='';
+  const inG=S.rows.filter(r=>r.group===S.group), cnt={}; for(const r of inG){ const k=map(r); cnt[k]=(cnt[k]||0)+1; }
+  const mk=(id,label,n)=>h('button',{class:'chip'+(cur===id?' on':''),onclick:()=>set(id)},label,h('small',null,n));
+  box.append(mk('',all,inG.length));
+  return {add:(id,label)=>{ if(cnt[id]) box.append(mk(id,label,cnt[id])); }};
+}
+function renderFilters(){
+  const g=$('f-group'); g.textContent='';
+  for(const [id,label] of GROUPS){ const n=S.rows.filter(r=>r.group===id).length;
+    g.append(h('button',{class:'chip'+(S.group===id?' on':''),onclick:()=>{ S.group=id; S.type=''; S.vendor=''; renderFilters(); renderList(); const sel=S.rows.find(r=>r.key===S.sel); if(!sel||sel.group!==id) select(null); }},label,h('small',null,n))); }
+  const t=chips($('f-type'),'Všetky',r=>r.type,S.type,v=>{S.type=v;renderFilters();renderList();});
+  for(const id in TYPES) t.add(id,TYPES[id]);
+  $('f-type').parentElement.style.display=$('f-type').children.length>2?'':'none';
+  const v=chips($('f-vendor'),'Všetky',r=>r.vendor,S.vendor,x=>{S.vendor=x;renderFilters();renderList();});
+  for(const id in VENDORS) v.add(id,VENDORS[id][0]);
+  $('promo').className='chip'+(S.promo?' on':'');
+}
+function renderList(){
+  const rows=visible(), box=$('list'); box.textContent='';
+  $('count').textContent='Zobrazených '+rows.length+' z '+S.rows.filter(r=>r.group===S.group).length+' položiek';
+  if(!rows.length){ box.append(h('div',{class:'empty'},'Žiadny výrobok nezodpovedá filtru.')); return; }
+  for(const r of rows){
+    box.append(h('button',{class:'item'+(r.key===S.sel?' on':''),'data-key':r.key,onclick:()=>select(r.key)},
+      thumb(r),
+      h('div',null,
+        h('div',{class:'nm'},r.name, r.promo&&h('span',{class:'badge'},'akcia')),
+        h('div',{class:'mt'},[vname(r.vendor),TYPES[r.type]||r.type,r.size].filter(Boolean).join(' · '))),
+      h('div',{class:'pr'},h('b',null,range(r.min,r.max)),h('span',null,eur(r.unit)+'/kg'))));
+  }
+}
+
+/* ---------- JSON strom ---------- */
+function leaf(val){
+  if(val===null) return h('span',{class:'z'},'null');
+  if(typeof val==='string') return h('span',{class:'s'},JSON.stringify(val.length>300?val.slice(0,300)+'…':val));
+  return h('span',{class:typeof val==='number'?'n':'b'},String(val));
+}
+const keyEl=key=>key===null?null:[h('span',{class:typeof key==='number'?'z':'k'},typeof key==='number'?key:JSON.stringify(key)),': '];
+function node(key,val,open){
+  if(val===null||typeof val!=='object') return h('div',{class:'row leaf'},keyEl(key),leaf(val));
+  const arr=Array.isArray(val), n=arr?val.length:Object.keys(val).length;
+  const nm=!arr&&(val.productName||val.branchName||(val.productDetails&&val.productDetails.productName)||val.date||val.name)||'';
+  const tw=h('span',{class:'tw'},'▸'), kids=h('div',{class:'kids',hidden:true}); let built=false;
+  const toggle=o=>{ if(o&&!built){ fill(kids,val,0,open-1); built=true; } kids.hidden=!o; tw.textContent=o?'▾':'▸'; };
+  const head=h('div',{class:'head',onclick:()=>toggle(kids.hidden)},tw,keyEl(key),h('span',{class:'meta'},(arr?'[ '+n+' ]':'{ '+n+' }')+(nm?'  '+nm:'')));
+  if(open>0&&n) toggle(true);
+  return h('div',null,head,kids);
+}
+function fill(kids,val,from,open){
+  const arr=Array.isArray(val), keys=arr?null:Object.keys(val), n=arr?val.length:keys.length, to=Math.min(n,from+100);
+  for(let i=from;i<to;i++){ const k=arr?i:keys[i]; kids.append(node(k,val[k],arr&&i>0?0:open)); }
+  if(to<n){ const b=h('button',{class:'btn more'},'Zobraziť ďalších '+Math.min(100,n-to)+' (z '+n+')'); b.onclick=()=>{ b.remove(); fill(kids,val,to,0); }; kids.append(b); }
+}
+function callBox(res,json,note,file){
+  if(!res) return h('div',{class:'empty'},'Načítavam…');
+  const data=json!==undefined?json:res.json, pretty=data!==undefined?JSON.stringify(data,null,2):res.text, url=API+res.path;
+  return h('div',null,
+    h('div',{class:'call'},h('b',null,'GET '),url),
+    h('div',{class:'rowbar'},
+      h('span',{class:'pill'+(res.ok?'':' bad')},String(res.status)),
+      h('span',{class:'note'},res.ms+' ms · '+(res.size/1024).toFixed(1)+' kB'+(note?' · '+note:'')),
+      h('span',{class:'sp'}),
+      h('button',{class:'btn',onclick:()=>copy("curl -s '"+url+"'",'curl príkaz skopírovaný')},'Kopírovať curl'),
+      h('button',{class:'btn',onclick:()=>copy(pretty,'JSON skopírovaný')},'Kopírovať JSON'),
+      h('button',{class:'btn',onclick:()=>{ const a=h('a',{href:URL.createObjectURL(new Blob([pretty],{type:'application/json'})),download:file+'.json'}); a.click(); }},'Stiahnuť')),
+    h('div',{class:'out'},data!==undefined?node(null,data,3):res.text));
+}
+
+/* ---------- detail ---------- */
+const enc=encodeURIComponent;
+function paths(row,months){
+  const id=enc(row.key);
+  return {detail:'/api/product-prices/detail?identifier='+id,
+    byv:'/api/product-prices/product/by-vendor?identifier='+id,
+    branches:'/api/product-prices/product/branches?identifier='+id+'&companyId='+row.vendor,
+    evo:'/api/product-prices/price-range-evolution?identifier='+id+'&companyIds='+row.vendor+'&months='+months};
+}
+function ensure(row){
+  let c=cache.get(row.key); if(!c){ c={evo:{}}; cache.set(row.key,c); }
+  const p=paths(row,S.months), done=()=>{ if(S.sel===row.key) renderTab(); };
+  for(const k of ['detail','byv','branches']) if(!c[k]){ c[k]={pending:true}; api(p[k]).then(r=>{ c[k]=r; done(); }); }
+  if(!c.evo[S.months]){ const m=S.months; c.evo[m]={pending:true}; api(p.evo).then(r=>{ c.evo[m]=r; done(); }); }
+  return c;
+}
+const ready=r=>r&&!r.pending?r:null;
+
+function select(key){
+  S.sel=key; S.bq=''; history.replaceState(null,'',key?'#'+enc(key):location.pathname);
+  document.body.classList.toggle('sel',!!key);
+  document.querySelectorAll('.item').forEach(e=>e.classList.toggle('on',e.dataset.key===key));
+  renderDetail();
+}
+function fact(label,value,mono){ return value?h('div',null,h('dt',null,label),h('dd',{class:mono?'mono':null},value)):null; }
+function renderDetail(){
+  const box=$('detail'); box.textContent=''; box.scrollTop=0;
+  const row=S.rows.find(r=>r.key===S.sel);
+  if(!row){
+    box.append(h('h2',{style:'margin:0 0 4px;font-size:16px'},'Vyber výrobok zo zoznamu'),
+      h('p',{class:'note',style:'margin:0 0 14px'},'Uvidíš ceny po predajniach, vývoj ceny a JSON každého volania API. Nižšie je volanie, z ktorého sa skladá celý zoznam.'),
+      callBox(S.lists[S.group],undefined,S.lists[S.group]&&S.lists[S.group].json?'spolu '+S.lists[S.group].json.count+' výrobkov, na stránke najviac 150':'','zoznam-'+S.group));
+    return;
+  }
+  const d=row.p.productDetails, v=row.v, who=a=>(a||[]).map(x=>x.name+(x.countryCodes&&x.countryCodes.length?' ('+x.countryCodes.join(', ')+')':'')).join('; ');
+  box.append(
+    h('button',{class:'btn back',onclick:()=>select(null)},'← Späť na zoznam'),
+    h('div',{class:'dh'},thumb(row),h('div',null,
+      h('h2',null,d.productName.trim()),
+      h('div',{class:'note'},[vname(row.vendor),TYPES[row.type]||row.type,row.size].filter(Boolean).join(' · ')),
+      h('div',{class:'big'},range(v.minPrice,v.maxPrice),h('small',null,range(v.minUnitPrice,v.maxUnitPrice)+'/kg'), row.promo&&h('span',{class:'badge'},'akcia '+dsk(v.promoFrom)+' – '+dsk(v.promoTo))))),
+    h('dl',{class:'facts'},
+      fact('productKey',row.key,true), fact('EAN',String(row.p.ean||'').replace(/^e:/,''),true), fact('Interné ID',row.p.internalId,true),
+      fact('Pôvod',d.countrySpecifications&&d.countrySpecifications.origin.join(', ')),
+      fact('Výrobca',who(d.manufacturers)), fact('Distribútor',who(d.distributors)),
+      fact('Cena bez DPH',range(+v.minPriceWoTax.toFixed(2),+v.maxPriceWoTax.toFixed(2))+' (DPH '+v.minTaxPerc+' %)'),
+      fact('Stav k',dsk(row.p.reportDate)),
+      d.productUrl&&h('div',null,h('dt',null,'E-shop'),h('dd',null,h('a',{href:d.productUrl,target:'_blank',rel:'noopener'},'otvoriť stránku výrobku'))),
+      fact('Popis',d.productDescription&&d.productDescription.trim()!==d.productName.trim()?d.productDescription:null)),
+    h('div',{class:'tabs'},[['branches','Predajne'],['history','Vývoj ceny'],['json','JSON']].map(([id,t])=>h('button',{class:'tab'+(S.tab===id?' on':''),onclick:()=>{S.tab=id;renderDetail();}},t))),
+    h('div',{id:'tab'}));
+  renderTab();
+}
+function renderTab(){
+  const box=$('tab'); if(!box) return;
+  const row=S.rows.find(r=>r.key===S.sel); if(!row) return;
+  const c=ensure(row); box.textContent='';
+  const jsonLink=src=>h('button',{class:'btn',onclick:()=>{S.tab='json';S.src=src;renderDetail();}},'JSON tohto volania');
+  if(S.tab==='branches'){
+    const r=ready(c.branches); if(!r){ box.append(h('div',{class:'empty'},'Načítavam predajne…')); return; }
+    const all=Array.isArray(r.json)?r.json:[]; if(!all.length){ box.append(h('div',{class:'empty'},'API pre tento výrobok nevrátilo žiadne predajne.'),jsonLink('branches')); return; }
+    const eff=b=>b.promoPrice!=null?b.promoPrice:b.price, groups={};
+    for(const b of all) groups[eff(b)]=(groups[eff(b)]||0)+1;
+    const q=S.bq.trim().toLowerCase(), rows=all.filter(b=>!q||(b.city+' '+b.branchName+' '+b.address).toLowerCase().includes(q)).sort((a,b)=>eff(a)-eff(b)||a.city.localeCompare(b.city,'sk'));
+    const inp=h('input',{class:'inp',placeholder:'Filtrovať mesto alebo predajňu…',value:S.bq,style:'width:230px'});
+    inp.oninput=()=>{ S.bq=inp.value; renderTab(); const n=$('tab').querySelector('input'); n.focus(); n.setSelectionRange(n.value.length,n.value.length); };
+    box.append(
+      h('div',{class:'stats'},h('div',null,h('b',null,all.length),'predajní s výrobkom'),
+        Object.keys(groups).map(Number).sort((a,b)=>a-b).slice(0,5).map(p=>h('div',null,h('b',null,eur(p)),groups[p]+' predajní'))),
+      h('div',{class:'rowbar'},inp,h('span',{class:'note'},rows.length+' riadkov'),h('span',{class:'sp'}),jsonLink('branches')),
+      h('div',{class:'tbl'},h('table',null,
+        h('thead',null,h('tr',null,h('th',null,'Mesto'),h('th',null,'Predajňa'),h('th',{class:'num'},'Cena'),h('th',null,'Akcia'))),
+        h('tbody',null,rows.map(b=>h('tr',null,h('td',null,b.city),h('td',null,b.branchName,h('div',{class:'note'},b.address)),
+          h('td',{class:'num'},b.promoPrice!=null&&h('span',{class:'old'},eur(b.price)),h('b',null,eur(eff(b)))),
+          h('td',null,b.promoPrice!=null?h('span',{class:'note'},'−'+Math.round(b.discountPercent)+' % do '+dsk(b.promoValid&&b.promoValid.to)):'')))))));
+  } else if(S.tab==='history'){
+    const bar=h('div',{class:'rowbar'},h('span',{class:'note'},'Obdobie'),[1,3,6,12].map(m=>h('button',{class:'btn'+(S.months===m?' on':''),onclick:()=>{S.months=m;renderTab();}},m===1?'1 mesiac':m+' mes.')),h('span',{class:'sp'}),jsonLink('evo'));
+    const r=ready(c.evo[S.months]); box.append(bar);
+    if(!r){ box.append(h('div',{class:'empty'},'Načítavam históriu…')); return; }
+    const data=Array.isArray(r.json)?r.json:[]; if(!data.length){ box.append(h('div',{class:'empty'},'Za toto obdobie API nevrátilo žiadnu históriu.')); return; }
+    box.append(chart(data));
+  } else {
+    const src={item:['Položka zoznamu',row.res,row.p,'jedna položka z poľa content'],detail:['Detail',ready(c.detail)],byv:['Cena v reťazci',ready(c.byv)],branches:['Predajne',ready(c.branches)],evo:['Vývoj ceny',ready(c.evo[S.months])]};
+    const s=src[S.src];
+    box.append(h('div',{class:'rowbar'},Object.keys(src).map(k=>h('button',{class:'btn'+(S.src===k?' on':''),onclick:()=>{S.src=k;renderTab();}},src[k][0]))),
+      callBox(s[1],s[2],s[3],S.src+'-'+row.key.replace(/[^\w]/g,'_')));
+  }
+}
+
+/* ---------- graf vývoja ceny ---------- */
+function chart(data){
+  const W=640,H=200,L=46,R=10,T=10,B=24, n=data.length;
+  const lo0=Math.min(...data.map(d=>d.minPrice)), hi0=Math.max(...data.map(d=>d.maxPrice)), pad=(hi0-lo0)*0.15||hi0*0.1||0.1, lo=Math.max(0,lo0-pad), hi=hi0+pad;
+  const x=i=>L+(n>1?i/(n-1):.5)*(W-L-R), y=v=>T+(1-(v-lo)/(hi-lo))*(H-T-B);
+  const step=k=>data.map((d,i)=>(i?'H'+x(i).toFixed(1)+'V':'M'+x(0).toFixed(1)+',')+y(d[k]).toFixed(1)).join('');
+  const ticks=[lo0,(lo0+hi0)/2,hi0].filter((v,i,a)=>a.indexOf(v)===i);
+  const xl=[0,Math.floor((n-1)/2),n-1].filter((v,i,a)=>a.indexOf(v)===i);
+  const svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Vývoj ceny">'+
+    ticks.map(v=>'<line class="ax" x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'"/><text x="'+(L-6)+'" y="'+(y(v)+4)+'" text-anchor="end">'+eur(v)+'</text>').join('')+
+    xl.map((i,j)=>'<text x="'+x(i)+'" y="'+(H-6)+'" text-anchor="'+(j===0?'start':j===xl.length-1?'end':'middle')+'">'+dsk(data[i].date)+'</text>').join('')+
+    '<path class="mx" d="'+step('maxPrice')+'"/><path class="mn" d="'+step('minPrice')+'"/>'+
+    '<line class="cur" id="cur" y1="'+T+'" y2="'+(H-B)+'" visibility="hidden"/></svg>';
+  const minD=data.reduce((a,d)=>d.minPrice<a.minPrice?d:a), maxD=data.reduce((a,d)=>d.maxPrice>a.maxPrice?d:a), lastD=data[n-1];
+  const read=h('div',{class:'note',style:'min-height:19px;margin:6px 0 2px'},'Prejdi myšou po grafe pre cenu v konkrétny deň.');
+  const c=h('div',{class:'chart'}); c.innerHTML=svg;
+  const cur=c.querySelector('#cur');
+  c.onmousemove=e=>{ const b=c.getBoundingClientRect(), px=(e.clientX-b.left)/b.width*W, i=Math.max(0,Math.min(n-1,Math.round((px-L)/(W-L-R)*(n-1)))), d=data[i];
+    cur.setAttribute('x1',x(i)); cur.setAttribute('x2',x(i)); cur.setAttribute('visibility','visible');
+    read.textContent=dsk(d.date)+':  '+(d.minPrice===d.maxPrice?eur(d.minPrice)+' vo všetkých predajniach':'od '+eur(d.minPrice)+' do '+eur(d.maxPrice)); };
+  c.onmouseleave=()=>cur.setAttribute('visibility','hidden');
+  return h('div',null,
+    h('div',{class:'stats'},
+      h('div',null,h('b',null,range(lastD.minPrice,lastD.maxPrice)),'posledný deň ('+dsk(lastD.date)+')'),
+      h('div',null,h('b',null,eur(minD.minPrice)),'najnižšia ('+dsk(minD.date)+')'),
+      h('div',null,h('b',null,eur(maxD.maxPrice)),'najvyššia ('+dsk(maxD.date)+')'),
+      h('div',null,h('b',null,n),'dní s údajmi')),
+    c, read,
+    h('div',{class:'legend'},h('span',null,h('i'),'najnižšia cena v reťazci'),h('span',null,h('i',{class:'d'}),'najvyššia cena v reťazci')));
+}
+
+/* ---------- štart ---------- */
+$('q').oninput=e=>{ S.q=e.target.value; renderList(); };
+$('sort').onchange=e=>{ S.sort=e.target.value; renderList(); };
+$('promo').onclick=()=>{ S.promo=!S.promo; renderFilters(); renderList(); };
+(async()=>{
+  renderDetail();
+  const hier=await api('/api/product-category/product-menu/hierarchy');
+  for(const c of hier.json||[]) for(const sc of c.subcategories) for(const t of sc.types) if(!TYPES[t.id]){ const n=t.typeName.trim(); TYPES[t.id]=n[0].toUpperCase()+n.slice(1); }
+  let total=0, day='', failed=[];
+  await Promise.all(GROUPS.map(async([g,label])=>{
+    for(let page=0;page<10;page++){
+      const res=await api(listPath(g,page)); if(page===0) S.lists[g]=res;
+      if(!res.ok||!res.json||!Array.isArray(res.json.content)){ failed.push(label); return; }
+      if(page===0) total+=res.json.count;
+      for(const p of res.json.content){
+        const d=p.productDetails, base=p.productKey.slice(0,p.productKey.lastIndexOf('_')+1); day=day||dsk(p.reportDate);
+        for(const v of p.vendors||[]) S.rows.push({key:base+v.companyId,group:g,res,p,v,name:d.productName.trim(),type:d.productType,vendor:v.companyId,size:sizeLabel(d),min:v.minPrice,max:v.maxPrice,unit:v.minUnitPrice,promo:!!v.promoFrom});
+      }
+      if((page+1)*150>=res.json.count||!res.json.content.length) break;
+    }
+  }));
+  $('sub').textContent=total+' výrobkov v '+Object.keys(VENDORS).length+' reťazcoch · ceny k '+day+' · zdroj api.cenyslovensko.sk'+(failed.length?' · nepodarilo sa načítať: '+failed.join(', '):'');
+  if(!S.rows.length){ $('list').textContent=''; $('list').append(h('div',{class:'empty'},'Zoznam sa nepodarilo načítať. Beží python3 server.py?')); return; }
+  renderFilters(); renderList();
+  const want=decodeURIComponent(location.hash.slice(1));
+  const w=S.rows.find(r=>r.key===want); if(w){ S.group=w.group; renderFilters(); renderList(); select(want); } else renderDetail();
+})();
+</script>
+</body>
+</html>

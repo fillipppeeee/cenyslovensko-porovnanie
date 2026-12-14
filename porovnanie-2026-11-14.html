@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Košík a Ceny Slovensko – čo nám ktorý zdroj dá</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --paper:#fbf8f1; --panel:#fffdf9; --ink:#1b1916; --ink2:#4f4b44; --muted:#6f6a60; --rule:#e4ddcf; --rule2:#cfc7b6;
+  --cs:#2a78d6; --ko:#eb6834; --cs-soft:#dbe8f9; --ko-soft:#fbe2d5; --cs-ink:#174a8a; --ko-ink:#9a3a12;
+  --sans:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  color-scheme:dark;
+  --paper:#171614; --panel:#1f1d1a; --ink:#f0ede6; --ink2:#c9c4b9; --muted:#a09a8f; --rule:#34312c; --rule2:#4a463f;
+  --cs:#3987e5; --ko:#d95926; --cs-soft:#1c2f4a; --ko-soft:#46251a; --cs-ink:#9cc4f5; --ko-ink:#f3a583;
+}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scrollbar-color:var(--rule2) var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.14rem/1.6 var(--serif);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:var(--cs);color:#fff}
+a{color:inherit;text-decoration-color:var(--cs);text-decoration-thickness:2px;text-underline-offset:.18em}
+a:hover{color:var(--cs-ink)}
+:focus-visible{outline:2px solid var(--cs);outline-offset:3px;border-radius:3px}
+.w{max-width:1140px;margin:0 auto;padding:0 28px}
+.prose{max-width:66ch}
+.prose p{margin:0 0 1.05em}
+h1,h2,h3{font-family:var(--sans);text-wrap:balance;margin:0}
+h1{font-size:clamp(2.7rem,7.4vw,5.6rem);line-height:.95;letter-spacing:-.035em;font-weight:750}
+h1 span{display:block}
+h1 .cs{color:var(--cs)} h1 .ko{color:var(--ko)}
+h2{font-size:clamp(1.75rem,3.4vw,2.6rem);line-height:1.04;letter-spacing:-.025em;font-weight:700;margin-bottom:.55em}
+h3{font-size:1.08rem;font-weight:650;letter-spacing:-.005em;line-height:1.25}
+.ui{font-family:var(--sans)}
+header.w{padding-top:64px;padding-bottom:22px}
+.lede{font-size:clamp(1.22rem,2vw,1.5rem);line-height:1.42;max-width:38ch;margin:26px 0 0}
+.by{font:500 .86rem/1.4 var(--sans);color:var(--muted);margin-top:22px}
+.top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:end}
+nav.toc{font:500 .9rem/1.3 var(--sans);border-top:2px solid var(--ink);padding-top:12px}
+nav.toc a{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--rule);text-decoration:none}
+nav.toc a span{color:var(--muted)}
+nav.toc a:hover span{color:inherit}
+section.w{padding-top:84px}
+figure{margin:28px 0 0}
+figcaption{font:400 .86rem/1.45 var(--sans);color:var(--muted);margin-top:12px;max-width:80ch}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font:500 .86rem var(--sans);color:var(--ink2);margin-bottom:14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.key-cs{background:var(--cs)} .key-ko{background:var(--ko)}
+.name-cs{font-family:var(--sans);font-weight:650;border-bottom:3px solid var(--cs)}
+.name-ko{font-family:var(--sans);font-weight:650;border-bottom:3px solid var(--ko)}
+#tip{position:fixed;z-index:20;pointer-events:none;background:var(--ink);color:var(--paper);font:500 .8rem/1.35 var(--sans);padding:7px 10px;border-radius:7px;max-width:260px;opacity:0;transition:opacity .12s;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+#tip.on{opacity:1}
+#tip b{font-weight:700}
+
+/* hero figure */
+#hero svg{display:block;width:100%;height:auto;overflow:visible}
+#hero text{font-family:var(--sans);fill:var(--ink2)}
+#hero .t-strong{fill:var(--ink);font-weight:650}
+#hero .t-axis{fill:var(--muted)}
+#hero .grid{stroke:var(--rule)} #hero .base{stroke:var(--rule2)}
+#hero .cs{fill:var(--cs)} #hero .ko{fill:var(--ko)}
+@media (prefers-reduced-motion:no-preference){
+  #hero .cs{transform-box:fill-box;transform-origin:bottom;animation:rise 1.1s cubic-bezier(.16,1,.3,1) both}
+  #hero .cs.b{animation-delay:.18s}
+  #hero .ko{transform-box:fill-box;transform-origin:left;animation:reach 1.3s .35s cubic-bezier(.16,1,.3,1) both}
+}
+@keyframes rise{from{transform:scaleY(.02)}} @keyframes reach{from{transform:scaleX(.01)}}
+
+/* coverage bars */
+.split{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:44px;align-items:start}
+.bars{font-family:var(--sans)}
+.bars h3{margin:22px 0 8px;color:var(--ink2);font-size:.82rem;font-weight:600;letter-spacing:.02em;display:flex;justify-content:space-between;border-bottom:1px solid var(--rule);padding-bottom:5px}
+.bars h3:first-child{margin-top:0}
+.bar{display:grid;grid-template-columns:190px minmax(0,1fr);gap:12px;align-items:center;padding:4px 0;font-size:.9rem}
+.bar .track{display:flex;align-items:center;gap:2px;min-width:0}
+.bar .seg{height:16px;border-radius:0 4px 4px 0;flex:none}
+.bar .seg.c{background:var(--cs);border-radius:0}
+.bar .seg.k{background:var(--ko)}
+.bar .val{margin-left:8px;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap;font-size:.84rem}
+.bar .val b{color:var(--ink);font-weight:650}
+.donuts{display:grid;gap:30px}
+.donut{display:grid;grid-template-columns:132px minmax(0,1fr);gap:18px;align-items:center;font-family:var(--sans)}
+.donut svg{width:132px;height:132px;display:block}
+.donut .num{font-size:1.9rem;font-weight:700;letter-spacing:-.02em;line-height:1}
+.donut p{margin:6px 0 0;font-size:.9rem;line-height:1.4;color:var(--ink2)}
+
+/* matrix */
+.tablewrap{overflow-x:auto;margin-top:26px}
+table{border-collapse:collapse;width:100%;min-width:640px;font:400 .93rem/1.4 var(--sans)}
+th,td{text-align:left;padding:11px 14px 11px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{font-weight:650;border-bottom:2px solid var(--ink);font-size:.95rem;position:sticky;top:0;background:var(--paper)}
+tbody th{font-weight:500;color:var(--ink2);width:27%}
+td{width:36.5%}
+td svg{width:17px;height:17px;vertical-align:-3px;margin-right:8px;flex:none}
+.yes{stroke:var(--ink)} .no{stroke:var(--muted)} td.dim{color:var(--muted)}
+
+/* small multiples */
+.multi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 26px;margin-top:8px}
+.mini{font-family:var(--sans);border-top:2px solid var(--ink);padding-top:9px;min-width:0}
+.mini h3{font-size:.95rem}
+.mini .sub{font-size:.8rem;color:var(--muted);margin-top:1px}
+.mini .now{font-size:1.45rem;font-weight:700;letter-spacing:-.02em;margin-top:8px;line-height:1.1}
+.mini .now small{font-size:.8rem;font-weight:500;color:var(--ink2);letter-spacing:0;margin-left:6px}
+.mini svg{display:block;width:100%;height:auto;margin-top:6px;overflow:visible;cursor:crosshair}
+.mini .ln{fill:none;stroke:var(--cs);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.mini .ar{fill:var(--cs-soft)}
+.mini .dot{fill:var(--cs);stroke:var(--paper);stroke-width:2}
+.mini .cur{stroke:var(--rule2)} .mini .gl{stroke:var(--rule)}
+.mini text{font-size:10.5px;fill:var(--muted);paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round}
+
+/* ranges */
+.ranges{font-family:var(--sans);margin-top:6px}
+.raxis,.rrow{display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px;align-items:center}
+.raxis .scale,.rrow .track{position:relative;height:22px}
+.raxis .scale span{position:absolute;transform:translateX(-50%);font-size:.74rem;color:var(--muted);top:2px}
+.raxis .scale span:first-child{transform:none}
+.rgroup{font-size:.8rem;font-weight:600;color:var(--ink2);border-bottom:1px solid var(--rule);padding:14px 0 4px;margin-bottom:4px}
+.rrow{font-size:.88rem;padding:2px 0}
+.rrow .track{background:linear-gradient(var(--rule),var(--rule)) 0 50%/100% 1px no-repeat}
+.rrow .wh{position:absolute;top:10px;height:2px;background:var(--cs);opacity:.45}
+.rrow .iqr{position:absolute;top:6px;height:10px;border-radius:4px;background:var(--cs)}
+.rrow .med{position:absolute;top:4px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--panel);border:3px solid var(--cs-ink)}
+.rrow .kt{position:absolute;top:1px;width:4px;height:20px;margin-left:-2px;border-radius:2px;background:var(--ko);box-shadow:0 0 0 2px var(--paper)}
+.rrow .nm small{color:var(--muted);margin-left:5px;font-variant-numeric:tabular-nums}
+
+/* pipeline */
+.pipe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:26px;font-family:var(--sans)}
+.lane{border-top:2px solid var(--ink);padding-top:10px}
+.lane h3{font-size:1rem;margin-bottom:14px}
+.lane ol{list-style:none;margin:0;padding:0;position:relative}
+.lane ol::before{content:"";position:absolute;left:6px;top:8px;bottom:14px;width:2px;background:var(--rule2)}
+.lane li{position:relative;padding:0 0 15px 26px;font-size:.92rem;line-height:1.35}
+.lane li::before{content:"";position:absolute;left:0;top:4px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:2px solid var(--rule2)}
+.lane li.ko::before{border-color:var(--ko);background:var(--ko)}
+.lane li.hook::before{border-color:var(--cs);background:var(--cs);box-shadow:0 0 0 4px var(--cs-soft)}
+.lane li.hook em{display:block;font-style:normal;font-size:.85rem;color:var(--cs-ink);background:var(--cs-soft);border-radius:8px;padding:8px 10px;margin-top:6px;line-height:1.4}
+
+/* uses + limits */
+.uses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:20px}
+.use{border-top:1px solid var(--rule2);padding:18px 0 22px}
+.use h3{font-size:1.18rem;margin-bottom:6px}
+.use p{margin:0;font-size:1.02rem;line-height:1.5;color:var(--ink2)}
+.use .fit{display:inline-block;font:600 .78rem var(--sans);color:var(--cs-ink);background:var(--cs-soft);border-radius:999px;padding:3px 9px;margin-bottom:9px}
+.use .fit.part{color:var(--ink2);background:var(--rule)}
+.promo{margin-top:12px;font-family:var(--sans);font-size:.82rem}
+.promo div{display:grid;grid-template-columns:104px minmax(0,1fr) 40px;gap:8px;align-items:center;padding:2px 0}
+.promo i{display:block;height:10px;border-radius:0 4px 4px 0;background:var(--cs)}
+.promo span:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink2)}
+.limits{columns:2;column-gap:56px;margin:18px 0 0;padding:0;list-style:none}
+.limits li{break-inside:avoid;border-top:1px solid var(--rule2);padding:14px 0 16px;font-size:1.02rem;line-height:1.5;color:var(--ink2)}
+.limits b{font-family:var(--sans);font-weight:650;color:var(--ink);display:block;margin-bottom:2px}
+.steps{counter-reset:s;list-style:none;margin:20px 0 0;padding:0;max-width:74ch}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:6px;padding:14px 0;border-top:1px solid var(--rule2);line-height:1.5}
+.steps li::before{content:counter(s);font:700 1.5rem/1.1 var(--sans);color:var(--cs)}
+.steps b{font-family:var(--sans);font-weight:650}
+.chain{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:26px;font-family:var(--sans)}
+.link{position:relative;padding:14px 18px 4px 0;border-top:2px solid var(--rule2)}
+.link::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+.link.cs{border-top-color:var(--cs)} .link.cs::before{background:var(--cs);border-color:var(--cs)}
+.link.ko{border-top-color:var(--ko)} .link.ko::before{background:var(--ko);border-color:var(--ko)}
+.link .stage{font-size:.78rem;color:var(--muted);margin-bottom:8px}
+.link h3{font-size:1.02rem;margin-bottom:6px}
+.link p{margin:0 0 4px;font-size:.86rem;line-height:1.4;color:var(--ink2)}
+.link .freq{font-weight:650;color:var(--ink)}
+.state{display:inline-block;font:600 .78rem var(--sans);border-radius:999px;padding:3px 9px;margin-top:8px;color:var(--ink2);background:var(--rule)}
+.state.ok{color:var(--cs-ink);background:var(--cs-soft)}
+#srcs td{width:auto} #srcs tbody th{width:22%} #srcs td:last-child{width:24%}
+#srcs td .state{margin-top:0}
+@media (max-width:900px){.chain{grid-template-columns:1fr}.link{border-top:0;border-left:2px solid var(--rule2);padding:0 0 22px 22px}.link::before{top:2px;left:-8px}.link.cs{border-left-color:var(--cs)}.link.ko{border-left-color:var(--ko)}}
+code{font:.86em var(--mono);background:var(--rule);padding:1px 5px;border-radius:4px}
+footer.w{margin-top:84px;padding-bottom:60px;font:400 .86rem/1.55 var(--sans);color:var(--muted)}
+footer p{max-width:92ch;margin:0 0 .7em}
+footer p:first-child{border-top:2px solid var(--ink);padding-top:18px;max-width:none}
+@media (max-width:900px){
+  .top,.split{grid-template-columns:1fr;gap:28px}
+  .multi{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pipe{grid-template-columns:1fr}
+  .uses{grid-template-columns:1fr} .limits{columns:1}
+}
+@media (max-width:560px){
+  .w{padding:0 16px} header.w{padding-top:36px} section.w{padding-top:56px}
+  body{font-size:1.06rem}
+  .bar{grid-template-columns:1fr;gap:3px;padding:6px 0}
+  .raxis,.rrow{grid-template-columns:1fr;gap:0} .raxis>span{display:none} .rrow{padding:5px 0}
+  .multi{gap:22px 16px}
+  .donut{grid-template-columns:104px minmax(0,1fr)} .donut svg{width:104px;height:104px}
+}
+</style>
+</head>
+<body>
+<div id="tip" role="status"></div>
+
+<header class="w">
+  <div class="top">
+    <div>
+      <h1><span class="ko">Košík je široký.</span><span class="cs">Ceny Slovensko sú hlboké.</span></h1>
+      <p class="lede">Košík dá nášmu modelu vyše tisíc mäsových a syrových výrobkov, ale žiadnu minulosť. Ceny Slovensko pokryjú približne osminu z nich, zato s ročnou históriou zo šiestich reťazcov.</p>
+      <p class="by">Podklad k zdrojom dát pre tímový projekt · stav oboch zdrojov k 14. 11. 2026</p>
+    </div>
+    <nav class="toc" aria-label="Obsah">
+      <a href="#sirka">Koľko toho kde je <span>1 237 vs 410</span></a>
+      <a href="#zdroje">Čo vie jeden zdroj a druhý nie <span>14 vlastností</span></a>
+      <a href="#historia">Rok cien, ktorý dostaneme hneď <span>8 radov</span></a>
+      <a href="#pasmo">Trhové pásmo ako kontrola <span>21 typov</span></a>
+      <a href="#tok">Kde to zapadá do nášho toku <span>5 miest</span></a>
+      <a href="#pomoc">Ako nám to pomôže <span>6 spôsobov</span></a>
+      <a href="#pozor">Na čo si dať pozor <span>8 vecí</span></a>
+      <a href="#zdroje-dalsie">Ďalšie zdroje cien <span>3 + 2</span></a>
+      <a href="#dalej">Čo spraviť ako prvé <span>7 krokov</span></a>
+    </nav>
+  </div>
+  <figure id="hero" aria-label="Porovnanie šírky a hĺbky oboch zdrojov"></figure>
+  <figcaption class="w" style="padding:0">Šírka tvaru je počet mäsových a syrových výrobkov, výška je počet dní cenovej histórie, ktorú má zdroj dnes k dispozícii. Košík históriu nezverejňuje, takže jeho rad začne rásť až prvým dňom nášho zberu.</figcaption>
+</header>
+
+<section id="sirka" class="w">
+  <h2>Koľko toho kde je</h2>
+  <div class="prose">
+    <p><span class="name-ko">Košík</span> má v mäse, údeninách a syroch 16 podkategórií, čo zodpovedá počtu z nášho plánu zberu. Spolu v nich svieti približne <strong>1 237 výrobkov</strong>. <span class="name-cs">Ceny Slovensko</span> sledujú len 87 presne vymedzených typov základných potravín a nás sa týka 21 z nich: 410 výrobkov.</p>
+    <p>Modrá časť každého pruhu ukazuje, kam Ceny Slovensko dosiahnu. Párky, klobásy, slaninu, paštéty a všetky syry okrem eidamu štátny zdroj nepozná vôbec.</p>
+  </div>
+  <figure class="split">
+    <div>
+      <div class="legend"><span><i class="key-cs"></i>podkategória, ktorú sledujú aj Ceny Slovensko</span><span><i class="key-ko"></i>len Košík</span></div>
+      <div class="bars" id="bars"></div>
+    </div>
+    <div class="donuts" id="donuts"></div>
+  </figure>
+  <figcaption>Počty z Košíka sú čísla „N produktov“ zobrazené na stránkach kategórií 14. 11. 2026; výrobok môže byť zaradený vo viacerých kategóriách, takže súčet je horný odhad. Pokrytie je počítané po podkategóriách (napr. „Bravčové šunky“ ↔ typ „šunka z bravčového mäsa“), nie po jednotlivých výrobkoch – skutočný prekryv bude skôr nižší.</figcaption>
+</section>
+
+<section id="zdroje" class="w">
+  <h2>Čo vie jeden zdroj a druhý nie</h2>
+  <div class="prose"><p>Zdroje sa takmer neprekrývajú v tom, čo o výrobku hovoria. Košík pozná výrobok zvnútra (značka, zloženie, výživové hodnoty), Ceny Slovensko poznajú trh okolo neho (reťazce, predajne, čas).</p></div>
+  <div class="tablewrap"><table id="matrix">
+    <thead><tr><th scope="col"></th><th scope="col"><span class="name-cs">Ceny Slovensko</span></th><th scope="col"><span class="name-ko">Košík</span></th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+</section>
+
+<section id="historia" class="w">
+  <h2>Rok cien, ktorý dostaneme hneď</h2>
+  <div class="prose">
+    <p>Toto je hlavný dôvod, prečo sa štátne API oplatí zapojiť. Náš scraper začína od nuly a prvý použiteľný časový rad z Košíka budeme mať o týždne až mesiace. API vráti <strong>denné minimum a maximum ceny až 12 mesiacov dozadu</strong> jedným volaním na výrobok.</p>
+    <p>Z 220 náhodne vybraných výrobkov malo 156 (71 %) aspoň 350 dní histórie. Výnimkou sú mäsové výrobky – šunky a salámy pribudli do sledovania až 1. 8. 2026, takže majú zatiaľ necelé štyri mesiace.</p>
+  </div>
+  <figure>
+    <div class="multi" id="multi"></div>
+    <figcaption>Týždenný medián najnižšej ceny v reťazci, prepočítaný na kilogram (mlieko na liter). Každý panel má vlastnú zvislú os, aby bolo vidieť tvar radu; panely sa medzi sebou nedajú porovnávať výškou. Vzorka: najviac 9 náhodných výrobkov na typ.</figcaption>
+  </figure>
+</section>
+
+<section id="pasmo" class="w">
+  <h2>Trhové pásmo ako kontrola</h2>
+  <div class="prose">
+    <p>Pre každý typ vieme z API povedať, v akom rozmedzí sa dnes pohybuje cena za kilogram naprieč šiestimi reťazcami. Keď scraper na Košíku načíta šunku za 179 €/kg, pásmo ju okamžite označí – presne to potrebuje krok „Záznam podozrivý?“.</p>
+    <p>Oranžové čiarky sú skutočné ceny, ktoré mal Košík 14. 11. na prvej stránke kategórie. Sedia do pásma, hoci Košík medzi sledovanými reťazcami nie je.</p>
+  </div>
+  <figure>
+    <div class="legend"><span><i class="key-cs" style="opacity:.45;height:3px;vertical-align:3px"></i>minimum – maximum</span><span><i class="key-cs"></i>stredná polovica výrobkov</span><span><i style="border:3px solid var(--cs-ink);border-radius:50%;background:var(--panel)"></i>medián</span><span><i class="key-ko" style="width:4px;border-radius:2px"></i>príklad ceny z Košíka</span></div>
+    <div class="ranges" id="ranges"></div>
+    <figcaption>Jednotková cena v € za kg podľa Cien Slovensko, 14. 11. 2026, vrátane akcií. Počet pri názve je počet položiek (výrobok × reťazec).</figcaption>
+  </figure>
+</section>
+
+<section id="tok" class="w">
+  <h2>Kde to zapadá do nášho toku</h2>
+  <div class="prose"><p>Flowchart už s Cenami Slovensko počíta ako s plánovaným vstupom pri importe. V skutočnosti vedia pomôcť na piatich miestach – modré body nižšie.</p></div>
+  <figure class="pipe" id="pipe"></figure>
+  <figcaption class="legend" style="margin-top:16px"><span><i class="key-ko" style="border-radius:50%"></i>krok nad dátami z Košíka</span><span><i class="key-cs" style="border-radius:50%"></i>miesto, kde pomôžu Ceny Slovensko</span></figcaption>
+</section>
+
+<section id="pomoc" class="w">
+  <h2>Ako nám to pomôže</h2>
+  <div class="uses" id="uses"></div>
+</section>
+
+<section id="pozor" class="w">
+  <h2>Na čo si dať pozor</h2>
+  <ul class="limits" id="limits"></ul>
+</section>
+
+<section id="zdroje-dalsie" class="w">
+  <h2>Ďalšie zdroje cien</h2>
+  <div class="prose">
+    <p>Druhé rozhranie s dennými cenami z obchodov na Slovensku nie je. Existujú však tri verejné zdroje, ktoré sledujú cenu o krok či dva skôr, než sa dostane na regál – a práve tie môžu modelu povedať, kam sa cena pohne.</p>
+    <p>Párky, klobásy, slaninu ani ostatné syry po jednotlivých výrobkoch nepokryje žiadny z nich. Pridávajú kontext: priemernú cenu druhu tovaru a cenu suroviny.</p>
+  </div>
+  <figure class="chain" aria-label="Cesta ceny od suroviny po e-shop a zdroj, ktorý každý stupeň sleduje">
+    <div class="link"><div class="stage">Surovina a jatočné ceny</div><h3>Európska komisia</h3><p class="freq">týždenne, roky dozadu</p><p>Bravčové, hovädzie, hydina a osem mliečnych výrobkov za každý členský štát vrátane Slovenska.</p><span class="state">dnes nedostupné</span></div>
+    <div class="link"><div class="stage">Ceny výrobcov</div><h3>ATIS</h3><p class="freq">týždenne a mesačne</p><p>Slovenské ceny mliečnych výrobkov vrátane tavených syrov a nákupné ceny mlieka. Len správy v PDF.</p><span class="state">bez API</span></div>
+    <div class="link"><div class="stage">Regál, priemer za Slovensko</div><h3>Štatistický úrad SR</h3><p class="freq">mesačne od roku 2023</p><p>Priemerné spotrebiteľské ceny vybraných výrobkov v eurách, tabuľka <code>sp1828ms</code>.</p><span class="state">neoverené naživo</span></div>
+    <div class="link cs"><div class="stage">Regál, šesť reťazcov</div><h3>Ceny Slovensko</h3><p class="freq">denne, 12 mesiacov</p><p>21 typov mäsa a eidamu po predajniach.</p><span class="state ok">overené, používame</span></div>
+    <div class="link ko"><div class="stage">E-shop</div><h3>Košík</h3><p class="freq">denne, odo dňa zberu</p><p>Celý sortiment mäsa, údenín a syrov.</p><span class="state ok">náš scraper</span></div>
+  </figure>
+  <div class="tablewrap"><table id="srcs">
+    <thead><tr><th scope="col"></th><th scope="col">Čo by pridal</th><th scope="col">Háčik</th><th scope="col">Stav 14. 11. 2026</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Štatistický úrad SR<br><span style="font-weight:400;color:var(--muted)">DATAcube API, JSON-stat, CSV</span></th><td>Históriu dlhšiu než 12 mesiacov – to, čo Cenám Slovensko chýba. Vhodné na sezónnosť.</td><td>Mesačný priemer za celé Slovensko, bez reťazcov. Úrad sám uvádza, že ceny sú orientačné, a zmenil metodiku zberu.</td><td><span class="state">server neodpovedal</span> Či tabuľka obsahuje párky, šunku a eidam, treba pozrieť.</td></tr>
+      <tr><th scope="row">Európska komisia<br><span style="font-weight:400;color:var(--muted)">agrifood API, JSON</span></th><td>Cenu suroviny a veľkoobchodu týždenne. Dá sa testovať, či predbieha cenu šuniek a syrov na regáli.</td><td>Ceny jatočných tiel a komodít, nie hotových výrobkov. Z prehliadača sa volať nedá, len zo servera.</td><td><span class="state">chyba servera</span> Služba bola pozastavená; adresy pre mlieko a bravčové treba dohľadať.</td></tr>
+      <tr><th scope="row">ATIS<br><span style="font-weight:400;color:var(--muted)">Pôdohospodárska platobná agentúra</span></th><td>Slovenské ceny výrobcov mliečnych výrobkov – medzistupeň medzi surovinou a regálom.</td><td>PDF v archíve, čísla treba vyťahovať ručne alebo parserom. Správy o mäse sa nenašli.</td><td><span class="state">najnovšie nájdené z roku 2025</span></td></tr>
+      <tr><th scope="row">Eurostat<br><span style="font-weight:400;color:var(--muted)">indexy spotrebiteľských cien</span></th><td>Mesačný index pre mäso a pre mlieko, syry a vajcia na Slovensku.</td><td>Index, nie cena v eurách. Hodí sa len ako príznak inflácie.</td><td><span class="state">videné cez tretie strany</span></td></tr>
+      <tr><th scope="row">Open Prices<br><span style="font-weight:400;color:var(--muted)">Open Food Facts</span></th><td>Ceny konkrétnych výrobkov s EAN, nahlasované dobrovoľníkmi.</td><td>Pre Slovensko len pár položiek. S týmto zdrojom nepočítať.</td><td><span class="state">takmer prázdne</span></td></tr>
+    </tbody>
+  </table></div>
+  <figcaption>Tieto zdroje sú opísané podľa ich dokumentácie a vyhľadávania, nie podľa stiahnutých dát. Prvý krok je otvoriť tabuľku <code>sp1828ms</code> a pozrieť, ktoré mäsové a syrové položky v nej sú.</figcaption>
+</section>
+
+<section id="dalej" class="w">
+  <h2>Čo spraviť ako prvé</h2>
+  <div class="prose"><p>Veci, ktoré v pláne zatiaľ chýbajú alebo sa oplatí rozhodnúť skôr, než sa nazbierajú dáta.</p></div>
+  <ol class="steps" id="steps"></ol>
+</section>
+
+<footer class="w">
+  <p><strong>Odkiaľ sú čísla.</strong> Ceny Slovensko: verejné JSON rozhranie <code>api.cenyslovensko.sk</code>, zoznamy podkategórií 4, 7, 8, 9 a 29 a história z <code>price-range-evolution</code>, stiahnuté 14. 11. 2026. Košík: počty a ukážkové ceny odčítané z verejných stránok kategórií v ten istý deň, bez sťahovania sortimentu.</p>
+  <p><strong>Čo je odhad.</strong> Súčet 1 237 (kategórie sa môžu prekrývať), pokrytie 163 výrobkov (mapovanie po podkategóriách; pri tvrdých salámach 7 zhôd v názve medzi prvými 60 zo 101, pri bločkoch 3 eidamy medzi 37) a časové rady (vzorka, nie všetky výrobky). Rozhranie Cien Slovensko nie je oficiálne zdokumentované a môže sa zmeniť.</p>
+</footer>
+
+<script>
+const CS = {"date":"2026-11-14","alltypes":87,"groups":{"29":{"name":"Mäsové výrobky","rows":91,"products":82,"promo":2,"byVendor":{"Tesco":15,"Billa":7,"Fresh Plus":19,"Lidl":17,"Kaufland":11,"Terno":22},"spread":16,"sk":45,"ean":91},"7":{"name":"Bravčové mäso","rows":131,"products":131,"promo":57,"byVendor":{"Tesco":20,"Fresh Plus":25,"Lidl":10,"Billa":44,"Kaufland":24,"Terno":8},"spread":5,"sk":48,"ean":123},"8":{"name":"Hovädzie mäso","rows":49,"products":49,"promo":9,"byVendor":{"Billa":16,"Lidl":6,"Kaufland":11,"Tesco":7,"Fresh Plus":5,"Terno":4},"spread":0,"sk":7,"ean":45},"9":{"name":"Kuracie mäso","rows":89,"products":89,"promo":22,"byVendor":{"Fresh Plus":9,"Lidl":12,"Tesco":18,"Billa":25,"Kaufland":21,"Terno":4},"spread":2,"sk":79,"ean":85},"4":{"name":"Syry","rows":69,"products":59,"promo":15,"byVendor":{"Kaufland":17,"Billa":12,"Fresh Plus":12,"Tesco":13,"Lidl":8,"Terno":7},"spread":14,"sk":17,"ean":69},"3":{"name":"Mlieko","rows":57,"products":32,"promo":5,"byVendor":{"Billa":14,"Lidl":7,"Terno":7,"Fresh Plus":11,"Kaufland":8,"Tesco":10},"spread":11,"sk":48,"ean":57},"5":{"name":"Maslo","rows":44,"products":32,"promo":6,"byVendor":{"Lidl":8,"Kaufland":12,"Billa":9,"Terno":3,"Fresh Plus":4,"Tesco":8},"spread":12,"sk":18,"ean":44}},"types":{"aa":{"name":"syr eidam plátky 30 % tuku","g":4,"rows":14,"min":6.9,"max":19.9,"med":10.4,"q1":8.9,"q3":15.9},"ab":{"name":"syr eidam plátky 45 % tuku","g":4,"rows":19,"min":7.9,"max":24.33,"med":15.9,"q1":10.7,"q3":19.9},"ac":{"name":"maslo najmenej 80 % tuku","g":5,"rows":44,"min":4.6,"max":19.96,"med":9.71,"q1":6.56,"q3":11.96},"ce":{"name":"Nitran saláma","g":29,"rows":10,"min":9.5,"max":30.0,"med":16.38,"q1":13.57,"q3":18.9},"cf":{"name":"Malokarpatská saláma","g":29,"rows":9,"min":9.5,"max":30.0,"med":14.9,"q1":11.87,"q3":15.87},"cg":{"name":"šunka z kuracieho mäsa","g":29,"rows":15,"min":9.9,"max":19.9,"med":16.9,"q1":14.9,"q3":18.9},"ch":{"name":"šunka z morčacieho mäsa","g":29,"rows":11,"min":8.3,"max":29.9,"med":16.9,"q1":12.9,"q3":17.9},"ci":{"name":"šunka z bravčového mäsa","g":29,"rows":46,"min":8.3,"max":31.9,"med":16.9,"q1":14.5,"q3":19.9},"h":{"name":"bravčová krkovička","g":7,"rows":33,"min":3.89,"max":7.59,"med":5.79,"q1":4.19,"q3":6.25},"i":{"name":"bravčové karé","g":7,"rows":33,"min":2.89,"max":6.7,"med":5.49,"q1":2.99,"q3":6.19},"j":{"name":"bravčové plece","g":7,"rows":29,"min":2.59,"max":5.65,"med":2.99,"q1":2.89,"q3":4.69},"k":{"name":"bravčové stehno","g":7,"rows":36,"min":2.79,"max":10.53,"med":5.49,"q1":3.09,"q3":5.89},"l":{"name":"hovädzie plece","g":8,"rows":9,"min":10.99,"max":16.9,"med":12.99,"q1":12.9,"q3":12.99},"m":{"name":"hovädzí krk","g":8,"rows":14,"min":9.99,"max":16.0,"med":14.0,"q1":10.5,"q3":14.48},"n":{"name":"hovädzie stehno","g":8,"rows":15,"min":10.99,"max":25.9,"med":12.5,"q1":11.9,"q3":14.9},"o":{"name":"hovädzie rebro","g":8,"rows":11,"min":6.99,"max":9.99,"med":8.99,"q1":6.99,"q3":9.35},"p":{"name":"kurča celé","g":9,"rows":26,"min":2.29,"max":7.19,"med":3.99,"q1":2.99,"q3":4.29},"q":{"name":"kuracie štvrte","g":9,"rows":14,"min":1.79,"max":4.39,"med":3.41,"q1":3.39,"q3":3.59},"r":{"name":"kuracie prsné rezne","g":9,"rows":37,"min":4.49,"max":10.79,"med":7.18,"q1":4.89,"q3":8.69},"s":{"name":"kuracie stehenné rezne","g":9,"rows":12,"min":4.59,"max":8.39,"med":6.59,"q1":6.58,"q3":6.99},"t":{"name":"kravské mlieko najviac 0,5 % tuku","g":3,"rows":5,"min":0.65,"max":1.19,"med":1.19,"q1":1.19,"q3":1.19},"u":{"name":"kravské mlieko najmenej 1,5 % tuku","g":3,"rows":22,"min":0.4,"max":1.69,"med":0.94,"q1":0.59,"q3":1.39},"w":{"name":"kravské mlieko najmenej 3,5 % tuku","g":3,"rows":30,"min":0.55,"max":1.99,"med":1.25,"q1":0.85,"q3":1.39},"y":{"name":"syr eidam blok 30 % tuku","g":4,"rows":8,"min":5.37,"max":8.9,"med":6.2,"q1":6.2,"q3":6.46},"z":{"name":"syr eidam blok 45 % tuku","g":4,"rows":28,"min":5.4,"max":16.45,"med":9.09,"q1":8.7,"q3":11.25}},"series":{"k":[["2025-11-10",6.49,27],["2025-11-17",6.49,63],["2025-11-24",6.49,63],["2025-12-01",6.49,63],["2025-12-08",6.49,59],["2025-12-15",6.49,59],["2025-12-22",6.49,57],["2025-12-29",6.49,56],["2026-01-05",6.49,63],["2026-01-12",6.49,59],["2026-01-19",6.39,61],["2026-01-26",6.39,58],["2026-02-02",6.39,56],["2026-02-09",6.39,63],["2026-02-16",6.39,63],["2026-02-23",6.39,63],["2026-03-02",6.49,63],["2026-03-09",6.49,63],["2026-03-16",6.49,63],["2026-03-23",6.49,60],["2026-03-30",6.49,57],["2026-04-06",6.49,60],["2026-04-13",6.49,63],["2026-04-20",6.49,63],["2026-04-27",6.49,63],["2026-05-04",6.49,63],["2026-05-11",6.49,63],["2026-05-18",6.49,63],["2026-05-25",6.49,63],["2026-06-01",6.49,63],["2026-06-08",6.49,63],["2026-06-15",6.49,63],["2026-06-22",6.49,63],["2026-06-29",6.49,63],["2026-07-06",6.49,63],["2026-07-13",6.49,59],["2026-07-20",6.49,60],["2026-07-27",6.49,63],["2026-08-03",6.49,63],["2026-08-10",6.44,58],["2026-08-17",6.39,59],["2026-08-24",6.39,63],["2026-08-31",5.79,63],["2026-09-07",5.79,63],["2026-09-14",5.79,63],["2026-09-21",5.79,63],["2026-09-28",5.79,63],["2026-10-05",5.79,63],["2026-10-12",5.79,63],["2026-10-19",5.79,63],["2026-10-26",5.79,63],["2026-11-02",5.79,63],["2026-11-09",5.49,54]],"j":[["2025-11-10",5.37,24],["2025-11-17",5.37,56],["2025-11-24",5.37,56],["2025-12-01",5.37,56],["2025-12-08",5.39,55],["2025-12-15",5.39,55],["2025-12-22",5.35,50],["2025-12-29",5.37,52],["2026-01-05",5.37,56],["2026-01-12",5.37,56],["2026-01-19",5.39,60],["2026-01-26",5.39,55],["2026-02-02",5.35,60],["2026-02-09",5.35,60],["2026-02-16",5.35,63],["2026-02-23",5.35,63],["2026-03-02",5.35,63],["2026-03-09",5.35,63],["2026-03-16",5.35,63],["2026-03-23",5.35,61],["2026-03-30",5.35,57],["2026-04-06",5.35,61],["2026-04-13",5.35,63],["2026-04-20",5.35,63],["2026-04-27",5.35,63],["2026-05-04",5.35,63],["2026-05-11",5.35,63],["2026-05-18",5.35,61],["2026-05-25",5.35,63],["2026-06-01",5.35,63],["2026-06-08",5.35,63],["2026-06-15",5.35,63],["2026-06-22",4.99,63],["2026-06-29",4.49,63],["2026-07-06",4.49,59],["2026-07-13",4.49,61],["2026-07-20",4.49,63],["2026-07-27",4.49,63],["2026-08-03",4.49,63],["2026-08-10",4.49,60],["2026-08-17",4.49,63],["2026-08-24",4.49,63],["2026-08-31",4.49,63],["2026-09-07",4.69,63],["2026-09-14",4.69,63],["2026-09-21",4.69,63],["2026-09-28",4.69,62],["2026-10-05",4.69,63],["2026-10-12",4.69,63],["2026-10-19",4.69,63],["2026-10-26",4.69,63],["2026-11-02",4.69,63],["2026-11-09",4.69,54]],"r":[["2025-11-10",7.69,25],["2025-11-17",7.69,63],["2025-11-24",7.69,61],["2025-12-01",7.94,56],["2025-12-08",7.69,52],["2025-12-15",7.69,52],["2025-12-22",8.19,50],["2025-12-29",7.69,49],["2026-01-05",7.94,56],["2026-01-12",8.19,52],["2026-01-19",8.19,54],["2026-01-26",8.19,52],["2026-02-02",7.69,49],["2026-02-09",7.94,56],["2026-02-16",7.94,56],["2026-02-23",7.94,56],["2026-03-02",7.69,56],["2026-03-09",7.44,56],["2026-03-16",7.44,56],["2026-03-23",7.19,53],["2026-03-30",7.19,50],["2026-04-06",7.69,53],["2026-04-13",7.94,56],["2026-04-20",7.94,56],["2026-04-27",7.94,56],["2026-05-04",7.69,60],["2026-05-11",7.69,61],["2026-05-18",7.69,61],["2026-05-25",7.69,61],["2026-06-01",7.94,56],["2026-06-08",7.69,63],["2026-06-15",7.69,63],["2026-06-22",7.69,63],["2026-06-29",7.94,56],["2026-07-06",7.69,62],["2026-07-13",7.69,61],["2026-07-20",7.69,63],["2026-07-27",7.69,63],["2026-08-03",7.69,63],["2026-08-10",7.69,63],["2026-08-17",7.69,63],["2026-08-24",7.69,63],["2026-08-31",7.69,63],["2026-09-07",7.59,63],["2026-09-14",7.19,60],["2026-09-21",7.49,63],["2026-09-28",7.19,63],["2026-10-05",7.49,63],["2026-10-12",7.19,63],["2026-10-19",7.49,63],["2026-10-26",7.49,63],["2026-11-02",7.19,63],["2026-11-09",7.19,53]],"n":[["2025-11-10",14.49,27],["2025-11-17",14.49,63],["2025-11-24",14.49,63],["2025-12-01",14.49,63],["2025-12-08",14.49,60],["2025-12-15",14.49,60],["2025-12-22",14.49,59],["2025-12-29",14.49,58],["2026-01-05",14.49,63],["2026-01-12",14.49,55],["2026-01-19",14.49,59],["2026-01-26",14.49,57],["2026-02-02",14.49,58],["2026-02-09",14.49,63],["2026-02-16",14.49,63],["2026-02-23",14.49,63],["2026-03-02",14.49,63],["2026-03-09",14.49,63],["2026-03-16",14.49,63],["2026-03-23",14.49,61],["2026-03-30",14.49,59],["2026-04-06",14.49,61],["2026-04-13",14.49,63],["2026-04-20",14.49,63],["2026-04-27",14.49,63],["2026-05-04",14.49,63],["2026-05-11",14.49,63],["2026-05-18",14.49,63],["2026-05-25",14.49,63],["2026-06-01",14.49,63],["2026-06-08",14.49,63],["2026-06-15",14.49,63],["2026-06-22",14.49,63],["2026-06-29",14.49,63],["2026-07-06",14.49,63],["2026-07-13",14.49,63],["2026-07-20",14.49,63],["2026-07-27",14.49,63],["2026-08-03",14.49,63],["2026-08-10",14.49,61],["2026-08-17",14.49,63],["2026-08-24",14.49,63],["2026-08-31",13.99,59],["2026-09-07",14.24,56],["2026-09-14",14.24,56],["2026-09-21",13.99,60],["2026-09-28",13.99,63],["2026-10-05",13.99,63],["2026-10-12",13.99,63],["2026-10-19",13.99,63],["2026-10-26",13.99,63],["2026-11-02",13.99,63],["2026-11-09",14.49,54]],"z":[["2025-11-10",9.96,21],["2025-11-17",9.96,49],["2025-11-24",9.96,49],["2025-12-01",9.96,49],["2025-12-08",9.96,48],["2025-12-15",9.96,48],["2025-12-22",9.96,47],["2025-12-29",9.96,47],["2026-01-05",9.96,49],["2026-01-12",9.96,49],["2026-01-19",9.96,49],["2026-01-26",9.96,43],["2026-02-02",9.35,54],["2026-02-09",10.36,63],["2026-02-16",10.36,63],["2026-02-23",10.36,63],["2026-03-02",10.36,63],["2026-03-09",10.36,63],["2026-03-16",10.36,63],["2026-03-23",10.36,63],["2026-03-30",10.36,61],["2026-04-06",10.36,63],["2026-04-13",10.36,63],["2026-04-20",10.36,63],["2026-04-27",10.36,63],["2026-05-04",10.36,63],["2026-05-11",10.36,63],["2026-05-18",10.36,61],["2026-05-25",10.36,63],["2026-06-01",10.36,63],["2026-06-08",10.36,63],["2026-06-15",10.36,63],["2026-06-22",10.36,63],["2026-06-29",10.36,63],["2026-07-06",10.36,62],["2026-07-13",10.36,63],["2026-07-20",10.36,63],["2026-07-27",10.36,63],["2026-08-03",10.36,63],["2026-08-10",10.36,60],["2026-08-17",10.36,63],["2026-08-24",10.36,63],["2026-08-31",10.36,63],["2026-09-07",10.36,63],["2026-09-14",10.36,63],["2026-09-21",10.36,63],["2026-09-28",10.36,63],["2026-10-05",10.36,63],["2026-10-12",10.36,63],["2026-10-19",10.36,63],["2026-10-26",10.36,63],["2026-11-02",10.36,63],["2026-11-09",10.36,54]],"aa":[["2025-11-10",17.5,27],["2025-11-17",17.5,63],["2025-11-24",17.5,63],["2025-12-01",17.5,63],["2025-12-08",17.5,61],["2025-12-15",17.5,61],["2025-12-22",17.5,53],["2025-12-29",17.5,56],["2026-01-05",17.5,63],["2026-01-12",17.5,63],["2026-01-19",15.9,63],["2026-01-26",16.7,56],["2026-02-02",17.5,57],["2026-02-09",17.5,63],["2026-02-16",17.5,63],["2026-02-23",17.5,63],["2026-03-02",17.5,63],["2026-03-09",17.5,63],["2026-03-16",17.5,63],["2026-03-23",17.5,59],["2026-03-30",17.5,53],["2026-04-06",17.5,59],["2026-04-13",17.5,63],["2026-04-20",17.5,63],["2026-04-27",16.9,63],["2026-05-04",17.5,63],["2026-05-11",17.5,63],["2026-05-18",17.5,61],["2026-05-25",17.5,63],["2026-06-01",17.5,63],["2026-06-08",17.5,63],["2026-06-15",17.5,63],["2026-06-22",17.5,63],["2026-06-29",17.5,63],["2026-07-06",17.5,62],["2026-07-13",17.5,63],["2026-07-20",17.5,63],["2026-07-27",17.5,63],["2026-08-03",17.5,63],["2026-08-10",17.5,61],["2026-08-17",17.5,63],["2026-08-24",17.5,63],["2026-08-31",17.5,63],["2026-09-07",17.5,63],["2026-09-14",17.5,63],["2026-09-21",17.5,63],["2026-09-28",17.5,63],["2026-10-05",17.5,63],["2026-10-12",17.5,63],["2026-10-19",17.5,63],["2026-10-26",17.5,63],["2026-11-02",17.5,63],["2026-11-09",17.5,54]],"ci":[["2026-06-29",14.35,8],["2026-07-06",14.35,14],["2026-07-13",15.8,29],["2026-07-20",15.8,35],["2026-07-27",15.8,43],["2026-08-03",15.9,63],["2026-08-10",15.9,58],["2026-08-17",15.9,63],["2026-08-24",15.9,63],["2026-08-31",16.9,63],["2026-09-07",16.9,63],["2026-09-14",16.9,63],["2026-09-21",16.9,63],["2026-09-28",16.9,61],["2026-10-05",16.9,63],["2026-10-12",16.9,63],["2026-10-19",16.9,63],["2026-10-26",16.9,63],["2026-11-02",16.9,63],["2026-11-09",16.9,54]],"u":[["2025-11-10",0.99,27],["2025-11-17",0.99,63],["2025-11-24",0.99,63],["2025-12-01",0.99,63],["2025-12-08",0.99,62],["2025-12-15",0.99,62],["2025-12-22",0.99,57],["2025-12-29",0.99,59],["2026-01-05",0.99,63],["2026-01-12",0.99,63],["2026-01-19",0.99,63],["2026-01-26",0.99,55],["2026-02-02",0.99,60],["2026-02-09",0.99,63],["2026-02-16",0.99,63],["2026-02-23",0.99,63],["2026-03-02",0.99,63],["2026-03-09",0.99,63],["2026-03-16",0.99,63],["2026-03-23",0.99,61],["2026-03-30",0.99,57],["2026-04-06",0.99,61],["2026-04-13",0.99,63],["2026-04-20",0.99,63],["2026-04-27",0.99,63],["2026-05-04",0.99,63],["2026-05-11",0.99,63],["2026-05-18",0.99,61],["2026-05-25",0.99,63],["2026-06-01",0.99,63],["2026-06-08",0.99,63],["2026-06-15",0.99,63],["2026-06-22",0.99,63],["2026-06-29",0.99,63],["2026-07-06",0.99,62],["2026-07-13",0.99,63],["2026-07-20",0.99,63],["2026-07-27",0.99,63],["2026-08-03",0.99,63],["2026-08-10",0.99,60],["2026-08-17",0.99,63],["2026-08-24",0.99,63],["2026-08-31",0.99,63],["2026-09-07",0.99,63],["2026-09-14",0.99,63],["2026-09-21",0.99,63],["2026-09-28",0.99,63],["2026-10-05",0.99,63],["2026-10-12",0.99,63],["2026-10-19",0.99,63],["2026-10-26",0.99,63],["2026-11-02",0.99,63],["2026-11-09",0.99,54]]}};
+const KOSIK = [
+  ['Mäso', [['Hovädzie mäso',102,24,'pliecko 4, zadné 11, rebrá a polievkové 9'],['Bravčové mäso',100,17,'karé a kotlety 4, stehná a pliecko 7, krkovica 6'],['Hydina',80,35,'kuracie prsia 14, stehná a štvrťky 15, celé kura 6'],['Farmárske mäso',41,0],['Divina',17,0],['Sous vide',16,0],['Mleté mäso a burgery',14,0],['Králičie mäso',3,0],['Jahňacie a kozľacie',2,0]]],
+  ['Údeniny', [['Salámy',120,7,'len Nitran a Malokarpatská (odhad)'],['Šunky',103,66,'bravčové 53, hydinové 13'],['Párky, klobásy, špekáčiky',95,0],['Paštéty a foie gras',53,0],['Slaniny',30,0],['Zabíjačkové špeciality',12,0]]],
+  ['Syry', [['Syry',449,14,'plátkový eidam 11, eidam v bločkoch 3']]]
+];
+const KOSIK_PRICES = {ci:[[12.9,'Fine Life Šunka najvyššej kvality, v akcii'],[15.9,'Fine Life Šunka od kosti'],[16.9,'Le & Co Šunka najvyššia akosť'],[18.5,'Krásno Amálka']], ab:[[9.5,'Fine Life Eidam 45 % plátky']]};
+const $=id=>document.getElementById(id);
+const nf=(x,d=0)=>x.toLocaleString('sk-SK',{minimumFractionDigits:d,maximumFractionDigits:d});
+const eur=x=>nf(x,2)+' €';
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+function h(tag,props,...kids){ const e=document.createElement(tag); for(const k in props||{}){ const v=props[k]; if(v==null||v===false) continue; if(k==='class') e.className=v; else if(k==='html') e.innerHTML=v; else e.setAttribute(k,v); } for(const c of kids.flat(3)) if(c!=null&&c!==false) e.append(c); return e; }
+
+/* tooltip */
+const tipEl=$('tip');
+function tip(e,html){ tipEl.innerHTML=html; tipEl.classList.add('on'); const r=tipEl.getBoundingClientRect(); let x=e.clientX+14,y=e.clientY+14; if(x+r.width>innerWidth-8) x=e.clientX-r.width-14; if(y+r.height>innerHeight-8) y=e.clientY-r.height-14; tipEl.style.left=Math.max(8,x)+'px'; tipEl.style.top=Math.max(8,y)+'px'; }
+const untip=()=>tipEl.classList.remove('on');
+function tipOn(el,html){ el.addEventListener('mousemove',e=>tip(e,html)); el.addEventListener('mouseleave',untip); el.tabIndex=0; el.addEventListener('focus',()=>{ const r=el.getBoundingClientRect(); tip({clientX:r.left+r.width/2,clientY:r.bottom},html); }); el.addEventListener('blur',untip); return el; }
+
+const kTotal=KOSIK.flatMap(g=>g[1]).reduce((a,r)=>a+r[1],0), kCov=KOSIK.flatMap(g=>g[1]).reduce((a,r)=>a+r[2],0);
+const G=CS.groups, csMeatCheese=[29,7,8,9,4].reduce((a,g)=>a+G[g].products,0);
+const longHist=[7,8,9,4].reduce((a,g)=>a+G[g].products,0), shortHist=G[29].products;
+
+/* hero: šírka × hĺbka */
+function hero(){
+  const box=$('hero'), W=Math.max(320,box.clientWidth), small=W<640, fs=small?11.5:13.5;
+  const L=small?34:46, R=small?6:12, T=18, plotH=small?210:290, gap=small?58:54, strip=16, H=T+plotH+gap+strip+34;
+  const x=v=>L+v/kTotal*(W-L-R), y=d=>T+plotH-d/365*plotH, base=T+plotH, ky=base+gap;
+  const tick=(d,l)=>`<line class="grid" x1="${L}" x2="${W-R}" y1="${y(d)}" y2="${y(d)}"/><text class="t-axis" x="${L-8}" y="${y(d)+4}" text-anchor="end" font-size="${fs-1.5}">${l}</text>`;
+  const lx=x(csMeatCheese)+(small?10:14), lines=(y0,arr)=>arr.map((t,i)=>`<text x="${lx}" y="${y0+i*fs*1.4}" font-size="${fs}">${t}</text>`).join('');
+  box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Ceny Slovensko: ${csMeatCheese} výrobkov, z toho ${longHist} s 12 mesiacmi histórie. Košík: ${kTotal} výrobkov bez histórie.">
+    ${tick(365,'365')}${tick(180,'180')}<text class="t-axis" x="${L-8}" y="${T-6}" text-anchor="end" font-size="${fs-1.5}">dní</text>
+    <line class="base" x1="${L}" x2="${W-R}" y1="${base}" y2="${base}"/>
+    <rect class="cs" x="${x(0)}" y="${y(365)}" width="${x(longHist)-x(0)-2}" height="${base-y(365)}"/>
+    <rect class="cs b" x="${x(longHist)}" y="${y(106)}" width="${x(csMeatCheese)-x(longHist)}" height="${base-y(106)}"/>
+    <text class="t-strong" x="${lx}" y="${y(365)+fs+2}" font-size="${fs+3}">Ceny Slovensko</text>
+    ${lines(y(365)+fs*2.6+4, small?[`${longHist} výrobkov s rokom histórie`,'surové mäso a eidam','6 reťazcov, 857 predajní']:[`${longHist} výrobkov s 12 mesiacmi histórie`,'surové mäso a eidam, 6 reťazcov, 857 predajní'])}
+    ${lines(y(106)+fs+1, small?[`${shortHist} šuniek a salám`,'sledované od 1. 8. 2026']:[`${shortHist} šuniek a salám, sledované od 1. 8. 2026`])}
+    <rect class="ko" x="${x(0)}" y="${ky}" width="${x(kTotal)-x(0)}" height="${strip}" rx="3"/>
+    <text class="t-strong" x="${x(0)}" y="${ky-10}" font-size="${fs+3}">Košík</text>
+    <text x="${x(0)+(small?52:62)}" y="${ky-10}" font-size="${fs}">${nf(kTotal)} výrobkov, 0 dní histórie${small?'':' – rad začne rásť prvým dňom nášho zberu'}</text>
+    <text class="t-axis" x="${x(0)}" y="${ky+strip+17}" font-size="${fs-1.5}">0</text>
+    <text class="t-axis" x="${x(csMeatCheese)}" y="${ky+strip+17}" text-anchor="middle" font-size="${fs-1.5}">${csMeatCheese}</text>
+    <text class="t-axis" x="${x(kTotal)}" y="${ky+strip+17}" text-anchor="end" font-size="${fs-1.5}">${nf(kTotal)} výrobkov</text>
+  </svg>`;
+  const [a,b]=box.querySelectorAll('rect.cs'), k=box.querySelector('rect.ko');
+  tipOn(a,`<b>Ceny Slovensko</b><br>${longHist} výrobkov (bravčové, hovädzie, kuracie mäso, eidam)<br>denná história až 365 dní`);
+  tipOn(b,`<b>Ceny Slovensko</b><br>${shortHist} šuniek a salám<br>história od 1. 8. 2026 (asi 106 dní)`);
+  tipOn(k,`<b>Košík</b><br>${nf(kTotal)} výrobkov v 16 podkategóriách<br>len dnešná cena`);
+}
+
+/* pokrytie */
+function bars(){
+  const box=$('bars'), max=449;
+  for(const [g,rows] of KOSIK){
+    const sum=rows.reduce((a,r)=>a+r[1],0);
+    box.append(h('h3',null,h('span',null,g),h('span',null,nf(sum)+' výrobkov')));
+    for(const [name,n,c,note] of rows){
+      const track=h('div',{class:'track'}, c>0&&h('span',{class:'seg c',style:`width:${c/max*78}%`}), h('span',{class:'seg k',style:`width:${Math.max((n-c)/max*78,.6)}%`}), h('span',{class:'val',html:`<b>${n}</b>${c?` · spoločných ${name==='Salámy'?'≈ ':''}${c}`:''}`}));
+      box.append(tipOn(h('div',{class:'bar'},h('span',null,name),track),`<b>${name}</b><br>Košík: ${n} výrobkov<br>${c?`Ceny Slovensko pokryjú ${c} (${Math.round(c/n*100)} %)<br>${note}`:'Ceny Slovensko tento druh nesledujú'}`));
+    }
+  }
+}
+function donut(parts,total){
+  const R=52,C=2*Math.PI*R; let off=0, s='';
+  for(const [v,color] of parts){ const len=v/total*C, gap=parts.length>1?2.5:0; s+=`<circle cx="66" cy="66" r="${R}" fill="none" stroke="${color}" stroke-width="20" stroke-dasharray="${Math.max(len-gap,0)} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 66 66)"/>`; off+=len; }
+  return `<svg viewBox="0 0 132 132" aria-hidden="true">${s}</svg>`;
+}
+function donuts(){
+  const types=Object.values(CS.types), meat=types.filter(t=>[7,8,9,29].includes(t.g)).length, cheese=types.filter(t=>t.g===4).length;
+  $('donuts').append(
+    h('div',{class:'donut'},h('div',{html:donut([[kCov,'var(--cs)'],[kTotal-kCov,'var(--ko)']],kTotal)}),h('div',null,h('div',{class:'num'},Math.round(kCov/kTotal*100)+' %'),h('p',null,`sortimentu Košíka (asi ${kCov} z ${nf(kTotal)} výrobkov) spadá do druhov, ktoré sledujú aj Ceny Slovensko.`))),
+    h('div',{class:'donut'},h('div',{html:donut([[meat,'var(--cs)'],[cheese,'var(--cs)'],[CS.alltypes-meat-cheese,'var(--rule2)']],CS.alltypes)}),h('div',null,h('div',{class:'num'},(meat+cheese)+' z '+CS.alltypes),h('p',null,`typov potravín v Cenách Slovensko sa týka nás: ${meat} mäsových a ${cheese} eidamy. Zvyšok je pečivo, zelenina, múka a podobne.`))),
+    h('div',{class:'donut'},h('div',{html:donut([[6,'var(--cs)'],[1,'var(--ko)']],7)}),h('div',null,h('div',{class:'num'},'6 + 1'),h('p',null,'predajcov spolu: Tesco, Billa, Lidl, Kaufland, Terno a Fresh Plus zo štátneho zdroja, Košík z nášho. Ani jeden predajca nie je v oboch.')))
+  );
+}
+
+/* matica vlastností */
+const YES='<svg viewBox="0 0 20 20" fill="none" class="yes" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="áno"><path d="M4 10.5l4 4 8-9"/></svg>', NO='<svg viewBox="0 0 20 20" fill="none" class="no" stroke-width="2.2" stroke-linecap="round" aria-label="nie"><path d="M5 10h10"/></svg>';
+function matrix(){
+  const rows=[
+    ['Mäsové a syrové výrobky',[1,`${csMeatCheese} výrobkov v 21 úzkych typoch`],[1,`asi ${nf(kTotal)} výrobkov v 16 podkategóriách`]],
+    ['Párky, klobásy, slanina, paštéty, iné syry',[0,'nesleduje'],[1,'celý sortiment']],
+    ['História cien',[1,'denne, až 12 mesiacov dozadu'],[0,'len odo dňa nášho zberu']],
+    ['Predajcovia',[1,'6 kamenných reťazcov'],[1,'1 internetový obchod']],
+    ['Cena podľa predajne',[1,'857 predajní s adresou a GPS'],[0,'jedna cena e-shopu']],
+    ['Akcie',[1,'pôvodná cena, zľava v %, platnosť od – do'],[1,'zľava v %, dátum konca, cena „od 2 ks“']],
+    ['Jednotková cena (€/kg)',[1,'áno'],[1,'áno']],
+    ['Cena bez DPH a sadzba',[1,'áno'],[0,'nie']],
+    ['EAN',[1,'pri väčšine výrobkov'],[0,'na stránke výrobku nie je vidieť']],
+    ['Značka, zloženie, výživové hodnoty',[0,'len názov a balenie'],[1,'áno, aj alergény a trvanlivosť']],
+    ['Krajina pôvodu',[1,'áno'],[1,'áno']],
+    ['Výrobca alebo dodávateľ',[1,'výrobca alebo distribútor'],[1,'adresa dodávateľa']],
+    ['Spôsob získania',[1,'JSON rozhranie bez kľúča, desiatky volaní denne'],[1,'scraper nad stránkami, tisíce stránok']],
+    ['Stabilita',[0,'neoficiálne, bez dokumentácie'],[0,'závisí od vzhľadu webu']],
+  ];
+  const tb=document.querySelector('#matrix tbody');
+  for(const [name,a,b] of rows) tb.append(h('tr',null,h('th',{scope:'row'},name),...[a,b].map(c=>h('td',{class:c[0]?null:'dim',html:(c[0]?YES:NO)+c[1]}))));
+}
+
+/* malé násobky: rok cien */
+function multi(){
+  const pick=[['k','Bravčové stehno','€/kg'],['j','Bravčové plece','€/kg'],['r','Kuracie prsné rezne','€/kg'],['n','Hovädzie stehno','€/kg'],['z','Eidam blok 45 %','€/kg'],['aa','Eidam plátky 30 %','€/kg'],['ci','Šunka bravčová','€/kg, len od augusta'],['u','Mlieko 1,5 %','€/l, surovina pre syry']];
+  const all=[...new Set(Object.values(CS.series).flat().map(p=>p[0]))].sort(), t0=Date.parse(all[0]), t1=Date.parse(all[all.length-1]);
+  const W=280,H=118,L=2,R=2,T=12,B=20, dsk=s=>{ const [y,m,d]=s.split('-'); return +d+'. '+ +m+'. '+y; };
+  for(const [id,name,unit] of pick){
+    const s=CS.series[id]; if(!s) continue;
+    const vs=s.map(p=>p[1]), lo=Math.min(...vs), hi=Math.max(...vs), pad=(hi-lo)*.18||hi*.08, y0=lo-pad, y1=hi+pad;
+    const x=d=>L+(Date.parse(d)-t0)/(t1-t0)*(W-L-R), y=v=>T+(1-(v-y0)/(y1-y0))*(H-T-B);
+    const line=s.map((p,i)=>(i?'L':'M')+x(p[0]).toFixed(1)+','+y(p[1]).toFixed(1)).join(''), first=s[0], last=s[s.length-1], ch=(last[1]/first[1]-1)*100;
+    const svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${name}: z ${eur(first[1])} na ${eur(last[1])}">
+      <line class="gl" x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}"/>
+      <path class="ar" d="${line}L${x(last[0]).toFixed(1)},${H-B}L${x(first[0]).toFixed(1)},${H-B}Z"/>
+      <path class="ln" d="${line}"/>
+      <line class="cur" y1="${T}" y2="${H-B}" visibility="hidden"/>
+      <circle class="dot" cx="${x(last[0])}" cy="${y(last[1])}" r="4.5"/>
+      <text x="${L}" y="${H-5}">${dsk(all[0]).replace(/ \d{4}$/,'')} ${all[0].slice(0,4)}</text><text x="${W-R}" y="${H-5}" text-anchor="end">${dsk(last[0])}</text>
+      <text x="${x(first[0])+ (id==='ci'?-4:0)}" y="${y(first[1])-6}" text-anchor="${id==='ci'?'end':'start'}">${nf(first[1],2)}</text></svg>`;
+    const card=h('div',{class:'mini'},h('h3',null,name),h('div',{class:'sub'},unit),h('div',{class:'now',html:nf(last[1],2)+' €<small>'+(Math.abs(ch)<.5?'bez zmeny':(ch>0?'+':'−')+nf(Math.abs(ch),0)+' % za '+(s.length<30?Math.round(s.length/4.35)+' mes.':'rok'))+'</small>'}),h('div',{html:svg}));
+    const el=card.querySelector('svg'), cur=el.querySelector('.cur'), dot=el.querySelector('.dot');
+    el.addEventListener('mousemove',e=>{ const b=el.getBoundingClientRect(), px=(e.clientX-b.left)/b.width*W; let best=s[0]; for(const p of s) if(Math.abs(x(p[0])-px)<Math.abs(x(best[0])-px)) best=p;
+      cur.setAttribute('x1',x(best[0])); cur.setAttribute('x2',x(best[0])); cur.setAttribute('visibility','visible'); dot.setAttribute('cx',x(best[0])); dot.setAttribute('cy',y(best[1]));
+      tip(e,`<b>${name}</b><br>týždeň od ${dsk(best[0])}<br>${eur(best[1])} za ${unit.startsWith('€/l')?'liter':'kg'} · ${best[2]} denných cien`); });
+    el.addEventListener('mouseleave',()=>{ untip(); cur.setAttribute('visibility','hidden'); dot.setAttribute('cx',x(last[0])); dot.setAttribute('cy',y(last[1])); });
+    $('multi').append(card);
+  }
+}
+
+/* trhové pásmo */
+function ranges(){
+  const box=$('ranges'), MAX=32, pc=v=>Math.min(v/MAX*100,100)+'%';
+  const scale=h('div',{class:'scale'}); for(let v=0;v<=30;v+=5) scale.append(h('span',{style:`left:${pc(v)}`},v+(v===30?' €/kg':'')));
+  box.append(h('div',{class:'raxis'},h('span'),scale));
+  for(const g of [29,7,8,9,4]){
+    box.append(h('div',{class:'rgroup'},G[g].name));
+    for(const [id,t] of Object.entries(CS.types).filter(([,t])=>t.g===g).sort((a,b)=>b[1].med-a[1].med)){
+      const name=cap(t.name).replace('Syr eidam','Eidam').replace(' % tuku',' %').replace('Šunka z bravčového mäsa','Šunka bravčová').replace('Šunka z kuracieho mäsa','Šunka kuracia').replace('Šunka z morčacieho mäsa','Šunka morčacia');
+      const tr=h('div',{class:'track'},h('span',{class:'wh',style:`left:${pc(t.min)};width:${(t.max-t.min)/MAX*100}%`}),h('span',{class:'iqr',style:`left:${pc(t.q1)};width:${Math.max((t.q3-t.q1)/MAX*100,.8)}%`}),h('span',{class:'med',style:`left:${pc(t.med)}`}));
+      for(const [v,label] of KOSIK_PRICES[id]||[]) tr.append(tipOn(h('span',{class:'kt',style:`left:${pc(v)}`}),`<b>Košík, 14. 11.</b><br>${label}<br>${eur(v)}/kg`));
+      box.append(tipOn(h('div',{class:'rrow'},h('span',{class:'nm'},name,h('small',null,t.rows)),tr),`<b>${name}</b><br>medián ${eur(t.med)}/kg<br>stredná polovica ${eur(t.q1)} – ${eur(t.q3)}<br>rozsah ${eur(t.min)} – ${eur(t.max)}`));
+    }
+  }
+}
+
+/* tok */
+function pipe(){
+  const lanes=[
+    ['1. Zber z Košíka',[['ko','Plánované spustenie, rotácia 16 podkategórií'],['ko','Crawler zbiera odkazy na výrobky'],['ko','Scraper načíta názov, cenu, balenie, akciu'],['ko','Klasifikácia výrobku do kategórie'],['hook','Záznam podozrivý?','Cena mimo trhového pásma daného typu je lacný a presný príznak. Pásmo sa dá prepočítať každý deň jedným volaním na podkategóriu.'],['ko','Zápis do denného súboru JSONL']]],
+    ['2. Spracovanie a integrácia',[['hook','Import cenových záznamov','Druhý vstup popri Košíku: 5 volaní denne na aktuálne ceny, jednorazovo asi 410 volaní na históriu.'],['hook','Čistenie a normalizácia','Jednotky treba zjednotiť aj tu – to isté balenie príde raz ako 100 g, raz ako 0,1 kg.'],['hook','Párovanie produktu medzi zdrojmi','Spoľahlivo sa páruje typ (šunka bravčová, eidam blok 45 %), nie konkrétny výrobok. EAN máme len na strane API.'],['','Uloženie pozorovania'],['','Jednotná dátová základňa']]],
+    ['3. Analýza a predikcia',[['','Výber a príprava cenových radov'],['hook','Dostatok histórie radu?','Pre 16 z 21 typov má API rok dát už dnes. Model sa dá začať ladiť skôr, než Košík nazbiera vlastný rad.'],['','Identifikácia trendov a sezónnosti'],['hook','Vzťahy medzi cenami','Suroviny (bravčové mäso pre šunky, mlieko pre syry) a konkurencia (6 reťazcov) sú presne to, čo tento krok hľadá.'],['','Výstup: grafy, tabuľky, predikcia']]]
+  ];
+  for(const [title,steps] of lanes) $('pipe').append(h('div',{class:'lane'},h('h3',null,title),h('ol',null,steps.map(([c,t,note])=>h('li',{class:c||null},t,note&&h('em',null,note))))));
+}
+
+/* prínosy, limity, kroky */
+function uses(){
+  const promo=[7,9,4,8,29].map(g=>[G[g].name,G[g].promo/G[g].rows]);
+  const items=[
+    ['Rieši studený štart','Hneď použiteľné','Rok denných cien pre surové mäso a eidam je k dispozícii dnes. Predikčný model má na čom trénovať a overovať sa ešte pred tým, než scraper nazbiera vlastnú históriu.'],
+    ['Dáva cenu suroviny','Hneď použiteľné','Bravčové stehno a plece sú vstupom pre šunky a salámy, mlieko a maslo pre syry. API ich sleduje (mlieko 32 výrobkov, maslo 32), takže vieme testovať, či pohyb suroviny predbieha cenu výrobku na Košíku.'],
+    ['Ukazuje konkurenciu','Hneď použiteľné','Šesť reťazcov je trh, voči ktorému sa Košík cenovo vymedzuje. Medián trhu pre daný typ je prirodzený príznak do modelu aj referenčná čiara do grafov.'],
+    ['Stráži scraper','Hneď použiteľné','Trhové pásmo odhalí chybu v jednotke, zlý desatinný oddeľovač alebo zámenu ceny za kus a za kilogram skôr, než sa dostane do databázy.'],
+    ['Prináša kalendár akcií','Čiastočne','Pri každej akcii je platnosť od – do a pôvodná cena. Dnes je v akcii takmer polovica bravčového mäsa, ale len 2 z 91 šuniek a salám, takže signál je silný pri surovom mäse a slabý pri údeninách.',promo],
+    ['Pridáva regionálny rozmer','Čiastočne','Ceny sú po predajniach, no v našich dátach sa vnútri reťazca líšia málokedy (pri bravčovom 5 zo 131 položiek). Na úvod stačí pracovať s minimom a maximom za reťazec.']
+  ];
+  for(const [t,fit,p,pr] of items){
+    const el=h('div',{class:'use'},h('span',{class:'fit'+(fit==='Čiastočne'?' part':'')},fit),h('h3',null,t),h('p',null,p));
+    if(pr){ const b=h('div',{class:'promo','aria-label':'Podiel položiek v akcii 14. 11. 2026'}); for(const [n,v] of pr) b.append(h('div',null,h('span',null,n),h('span',null,h('i',{style:`width:${Math.max(v*200,1)}%`})),h('span',null,Math.round(v*100)+' %'))); el.append(b); }
+    $('uses').append(el);
+  }
+}
+function limits(){
+  const items=[
+    ['Košík medzi reťazcami nie je','Štátny zdroj nepovie nič o cenách Košíka. Ceny oboch zdrojov sa dajú porovnávať len cez druh tovaru, nie cez predajcu.'],
+    ['Pokrytie je úzke','Asi 13 % sortimentu. Pre párky, klobásy, slaninu, paštéty a väčšinu syrov ostane Košík jediným zdrojom a model pre ne históriu mať nebude.'],
+    ['Šunky a salámy majú krátky rad','Sledujú sa od 1. 8. 2026. Sezónnosť sa z necelých štyroch mesiacov odhadnúť nedá.'],
+    ['História má strop 12 mesiacov','Dlhšie obdobie rozhranie odmietne. Čo si neuložíme, to časom zmizne z dosahu.'],
+    ['Rozhranie je neoficiálne','Bez dokumentácie, bez záruky. Stránka vráti najviac 150 položiek a z cudzej domény sa z prehliadača volať nedá, len zo servera.'],
+    ['Zaradenie výrobkov nie je čisté','V dátach je napríklad bravčová šunka vedená ako morčacia. Typ z API treba brať ako nápovedu, nie ako pravdu.'],
+    ['Jednotková cena zahŕňa akciu','Medzi reťazcami sa preto mieša bežná a akciová cena. Pre model si držte obe: cenu pred zľavou aj po nej.'],
+    ['Párovanie cez EAN nevyjde','Košík EAN na stránke výrobku neukazuje. Počítajte s párovaním podľa značky, názvu a hmotnosti – alebo len na úrovni typu.']
+  ];
+  for(const [b,t] of items) $('limits').append(h('li',null,h('b',null,b),t));
+}
+function steps(){
+  const items=[
+    ['Začať archivovať hneď.','Denný zber z API pre 5 podkategórií plus mlieko a maslo je 7 volaní. Každý deň bez archívu je deň, ktorý po roku z rozhrania vypadne.'],
+    ['Stiahnuť históriu jednorazovo.','Asi 410 volaní pre mäso a eidam, ďalších zhruba 100 pre mlieko a maslo. Uložiť surové odpovede, nie len prepočítané hodnoty.'],
+    ['Spísať mapovaciu tabuľku.','16 podkategórií Košíka na 21 typov z API, ručne a raz. Bez nej krok „Párovanie produktu“ nemá o čo oprieť.'],
+    ['Rozhodnúť cieľ predikcie.','Cena konkrétneho výrobku na Košíku, alebo cena druhu tovaru? Od toho závisí, či API slúži ako príznak, alebo ako druhý trénovací rad.'],
+    ['Ukladať zdroj a typ ceny pri každom pozorovaní.','Predajca, predajňa alebo e-shop, bežná cena, akciová cena, platnosť akcie. Košík má navyše cenu „od 2 ks“, ktorú treba držať zvlášť.'],
+    ['Otvoriť tabuľku Štatistického úradu.','Zo všetkých ďalších zdrojov má ako jediná spotrebiteľské ceny v eurách s históriou od roku 2023. Stačí zistiť, ktoré mäsové a syrové položky obsahuje.'],
+    ['Overiť podmienky použitia.','Dáta zverejňuje štát, ale rozhranie nie je oficiálne ponúkané. Pred odovzdaním projektu sa oplatí opýtať prevádzkovateľa a zdroj uviesť.']
+  ];
+  for(const [b,t] of items) $('steps').append(h('li',null,h('span',null,h('b',null,b),' ',t)));
+}
+
+hero(); bars(); donuts(); matrix(); multi(); ranges(); pipe(); uses(); limits(); steps();
+let rz; addEventListener('resize',()=>{ clearTimeout(rz); rz=setTimeout(hero,120); });
+</script>
+</body>
+</html>
